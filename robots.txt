@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hossamadham7472-byte.github.io/sam-smart-showcase/sitemap.xml

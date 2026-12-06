@@ -1,0 +1,1747 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c1e22">
+  <title>SAM SMART Audit Agent | نظام الامتثال المالي</title>
+<meta name="description" content="SAM SMART Audit Agent — نظام الامتثال المالي: فحص القيود والمستندات، المطابقات، وحوكمة مخرجات الذكاء الاصطناعي مع اعتماد بشري. Financial compliance audit agent.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hossamadham7472-byte.github.io/sam-smart-showcase/app.html">
+<meta name="author" content="Hossam El-Sayed — HAS Advanced Financial Intelligence">
+<meta name="keywords" content="SAM SMART, financial reporting validation, AI governance, ISO 42001, reconciliation, pre-posting gate, audit, حوكمة الذكاء الاصطناعي, التحقق من التقارير المالية, المطابقات البنكية, مراجعة القيود">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SAM SMART Audit Agent | نظام الامتثال المالي">
+<meta property="og:description" content="SAM SMART Audit Agent — نظام الامتثال المالي: فحص القيود والمستندات، المطابقات، وحوكمة مخرجات الذكاء الاصطناعي مع اعتماد بشري. Financial compliance audit agent.">
+<meta property="og:url" content="https://hossamadham7472-byte.github.io/sam-smart-showcase/app.html">
+<meta property="og:image" content="https://hossamadham7472-byte.github.io/sam-smart-showcase/assets/logo.png">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icon.png">
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --navy: #23262b;
+      --navy-2: #31343b;
+      --teal: #d3af37;
+      --teal-soft: #f5f1e3;
+      --ink: #272a2f;
+      --muted: #748391;
+      --line: #e7edf1;
+      --surface: #fff;
+      --canvas: #f4f7f9;
+      --red: #c74646;
+      --amber: #c48626;
+      --green: #25835d;
+      --shadow: 0 8px 28px rgba(31, 34, 39, .055);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .app { min-height: 100vh; display: flex; }
+    .sidebar { width: 248px; flex: 0 0 248px; display: flex; flex-direction: column; background: var(--navy); color: #d9e5ed; padding: 23px 15px 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px 25px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .brand-mark { width: 39px; height: 39px; border-radius: 12px; background: #d3af37; display: grid; place-items: center; color: #fff; font-size: 21px; font-weight: 800; }
+    .brand-name { color: white; font-weight: 750; font-size: 19px; letter-spacing: .2px; }
+    .brand-caption { font-size: 10px; color: #9db2c1; margin-top: 3px; }
+    .nav-label { padding: 23px 12px 9px; font-size: 10px; color: #7892a4; font-weight: 700; letter-spacing: 1px; }
+    .nav { display: grid; gap: 4px; }
+    .nav button { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; color: #c5d4de; border: 0; background: transparent; border-radius: 9px; text-align: right; font-size: 13px; transition: .18s; }
+    .nav button:hover { background: rgba(255,255,255,.07); color: white; }
+    .nav button.active { background: #383b42; color: white; }
+    .nav button.active:before { content: ""; position: absolute; right: -15px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px 0 0 3px; background: #d3af37; }
+    .nav-icon { width: 19px; text-align: center; font-size: 16px; opacity: .95; }
+    .side-bottom { margin-top: auto; }
+    .help-card { margin: 12px 3px 16px; padding: 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 11px; color: #c8d8e2; font-size: 11px; line-height: 1.8; }
+    .help-card strong { display: block; color: white; font-size: 12px; margin-bottom: 3px; }
+    .user-card { padding: 14px 7px 0; border-top: 1px solid rgba(255,255,255,.1); display: flex; gap: 10px; align-items: center; }
+    .avatar { display: grid; place-items: center; width: 35px; height: 35px; flex: 0 0 35px; border-radius: 50%; background: #ede8d6; color: #695514; font-weight: 700; }
+    .user-name { color: white; font-size: 12px; font-weight: 650; }
+    .user-role { color: #93aaba; font-size: 10px; margin-top: 3px; }
+    .main { min-width: 0; flex: 1; }
+    .topbar { height: 72px; background: var(--surface); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb strong { color: var(--ink); font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .today { color: var(--muted); font-size: 11px; }
+    .admin-tag { color: #705b16; background: var(--teal-soft); border-radius: 20px; padding: 7px 11px; font-size: 11px; font-weight: 700; }
+    .global-actions { display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 9px 12px; margin-bottom: 20px; background: #fff; border: 1px solid var(--line); border-radius: 11px; box-shadow: var(--shadow); }
+    .global-actions-label { color: #59707e; font-size: 10px; font-weight: 700; margin-left: auto; }
+    .backup-dropdown { position: relative; }
+    .backup-dropdown summary { list-style: none; cursor: pointer; }
+    .backup-dropdown summary::-webkit-details-marker { display: none; }
+    .backup-dropdown summary:after { content: "⌄"; margin-right: 8px; }
+    .backup-dropdown[open] summary:after { content: "⌃"; }
+    .backup-menu { position: absolute; z-index: 30; top: calc(100% + 7px); right: 0; display: grid; gap: 4px; width: 260px; max-width: calc(100vw - 40px); padding: 8px; background: white; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 38px rgba(31,34,39,.18); }
+    .backup-menu button { width: 100%; text-align: right; justify-content: flex-start; }
+    .section-menu { position: fixed; z-index: 30; display: none; width: 220px; max-height: min(75vh,520px); overflow-y: auto; padding: 7px; background: white; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 38px rgba(31,34,39,.18); }
+    .section-menu.open { display: grid; gap: 3px; }
+    .section-menu button { padding: 9px 10px; text-align: right; border: 0; border-radius: 6px; background: white; color: #425563; font-size: 11px; }
+    .section-menu button:hover { background: #f7f5ed; color: #6c5714; }
+    .summary-editable { background: #fff8c9; cursor: text; min-width: 70px; outline: none; border-radius: 4px; }
+    .summary-editable:focus { background: #fff1a6; box-shadow: inset 0 0 0 1px #d6b84a; }
+    .summary-total td { background: #f7f6f1; font-weight: 750; }
+    .save-state { font-size: 10px; color: var(--green); padding: 0 4px; }
+    .notification { border: 1px solid var(--line); background: white; color: #526473; width: 34px; height: 34px; border-radius: 9px; font-size: 15px; }
+    .content { max-width: 1500px; margin: 0 auto; padding: 27px 32px 44px; }
+    .page-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 23px; }
+    h1 { margin: 0; font-size: 23px; letter-spacing: -.3px; }
+    .subtitle { color: var(--muted); font-size: 12px; margin-top: 7px; }
+    .heading-actions { display: flex; align-items: center; gap: 8px; }
+    .button { border: 1px solid #dce5ea; background: white; color: #474b54; border-radius: 8px; padding: 9px 12px; font-size: 11px; font-weight: 650; }
+    .button:hover { border-color: #adc5d0; background: #fbfdfe; }
+    .button.primary { color: white; border-color: var(--teal); background: var(--teal); }
+    .button.primary:hover { background: #765e10; }
+    .button.dark { background: var(--navy); border-color: var(--navy); color: white; }
+    .button.danger { color: var(--red); border-color: #f0d7d7; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
+    .metric, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+    .metric { min-height: 128px; padding: 17px 18px; }
+    .metric-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; }
+    .metric-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; color: var(--teal); background: #f6f3e8; font-size: 15px; }
+    .metric-value { font-size: 27px; font-weight: 750; margin-top: 10px; color: #2c2f35; }
+    .metric-note { color: var(--muted); font-size: 10px; margin-top: 3px; }
+    .trend { color: var(--green); font-weight: 700; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(290px,.85fr); gap: 16px; }
+    .panel { padding: 18px; min-width: 0; }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .panel-title { font-size: 13px; font-weight: 720; }
+    .panel-sub { color: var(--muted); font-size: 10px; margin-top: 4px; }
+    .text-link { border: 0; background: none; color: var(--teal); font-size: 11px; font-weight: 650; }
+    .chart { height: 198px; display: flex; align-items: flex-end; justify-content: space-around; gap: 11px; border-bottom: 1px solid var(--line); padding: 8px 4px 0; }
+    .chart-col { height: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; }
+    .bar-pair { height: 158px; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+    .bar { width: min(22px,34%); border-radius: 5px 5px 0 0; min-height: 8px; background: #e4daba; }
+    .bar.primary-bar { background: var(--teal); }
+    .chart-label { color: var(--muted); font-size: 10px; padding-bottom: 8px; }
+    .legend { display: flex; gap: 16px; color: var(--muted); font-size: 10px; margin-top: 13px; }
+    .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--teal); margin-left: 5px; }
+    .legend .legend-light { background: #e4daba; }
+    .score-wrap { display: flex; justify-content: center; align-items: center; padding: 6px 0 14px; }
+    .score-ring { width: 145px; height: 145px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--teal) 0 78%, #efede6 78% 100%); position: relative; }
+    .score-ring:after { content: ""; position: absolute; width: 115px; height: 115px; border-radius: 50%; background: white; }
+    .score-center { z-index: 1; text-align: center; }
+    .score-center strong { display: block; font-size: 29px; color: #303339; }
+    .score-center span { color: var(--muted); font-size: 10px; }
+    .score-breakdown { border-top: 1px solid var(--line); padding-top: 13px; display: grid; gap: 10px; }
+    .score-row { display: flex; justify-content: space-between; font-size: 11px; color: #586b79; }
+    .score-row strong { color: var(--ink); }
+    .status-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; margin-left: 6px; background: var(--green); }
+    .status-dot.warn { background: var(--amber); }
+    .status-dot.bad { background: var(--red); }
+    .table-panel { margin-top: 16px; }
+    .table-tools { display: flex; gap: 8px; align-items: center; }
+    .search { border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 8px; padding: 8px 11px; width: 205px; font-size: 11px; outline: none; }
+    .search:focus, select:focus, input:focus { border-color: #b7a773; box-shadow: 0 0 0 3px rgba(211,175,55,.15); outline: none; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+    th { background: #f8fafb; color: #71818c; font-weight: 650; font-size: 10px; text-align: right; padding: 11px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    td { border-bottom: 1px solid #edf1f3; padding: 12px; font-size: 11px; color: #425563; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fdfdfb; }
+    .code { font-weight: 700; color: #79631a; }
+    .status { display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; padding: 5px 9px; font-size: 10px; font-weight: 650; }
+    .status.complete { color: #237650; background: #e9f6ee; }
+    .status.pending { color: #a86d19; background: #fff4df; }
+    .status.review { color: #a14444; background: #fceeee; }
+    .progress { width: 74px; height: 5px; background: #f1efe9; border-radius: 9px; display: inline-block; vertical-align: middle; margin-left: 6px; overflow: hidden; }
+    .progress span { height: 100%; display: block; background: var(--teal); border-radius: inherit; }
+    .progress-label { color: #546977; font-size: 10px; }
+    .row-action { border: 0; background: none; color: var(--teal); font-weight: 700; font-size: 11px; }
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+    .filter-select, .inline-select { border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; background: white; color: #425563; font-size: 10px; }
+    .entry-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.78fr); gap: 15px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .field { display: grid; gap: 6px; min-width: 0; }
+    .field.full { grid-column: 1/-1; }
+    .field label { color: #546977; font-size: 10px; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; color: var(--ink); background: white; font-size: 11px; }
+    .field textarea { min-height: 68px; resize: vertical; }
+    .accounts-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 13px 0; }
+    .account-side { padding: 11px; border-radius: 8px; background: #faf9f6; }
+    .account-side strong { display: block; font-size: 10px; color: #7b682a; margin-bottom: 6px; }
+    .account-side span { display: block; font-size: 10px; color: #536776; padding: 3px 0; white-space: normal; }
+    .docs-list { display: grid; gap: 8px; }
+    .doc-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+    .doc-item strong { display: block; font-size: 10px; }
+    .doc-item small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; white-space: normal; }
+    .doc-controls { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+    .doc-state { font-size: 9px; border-radius: 12px; padding: 4px 7px; background: #f0f3f5; color: #647682; }
+    .doc-state.uploaded { color: #237650; background: #e9f6ee; }
+    .doc-state.missing { color: #a86d19; background: #fff4df; }
+    .mini-button { border: 1px solid var(--line); background: white; border-radius: 6px; padding: 5px 7px; font-size: 9px; color: #425563; }
+    .mini-button:hover { border-color: #cbc3a9; }
+    .mini-button.approve { color: #237650; }
+    .result-card { border: 1px solid #e9e6dc; border-radius: 10px; padding: 14px; background: #fcfbf8; }
+    .result-score { font-size: 25px; font-weight: 750; color: #7a6419; }
+    .result-note { font-size: 10px; line-height: 1.7; color: #586c78; margin-top: 5px; }
+    .risk-banner { margin-top: 10px; font-size: 10px; border-radius: 7px; padding: 8px 10px; }
+    .risk-high { color: #a43d3d; background: #fff0ef; }
+    .risk-medium { color: #966319; background: #fff5e5; }
+    .risk-low { color: #28724f; background: #eaf6ee; }
+    .divider { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+    .audit-list { display: grid; gap: 8px; }
+    .audit-entry { display: grid; grid-template-columns: 110px 1fr auto; align-items: start; gap: 10px; padding: 10px; border-bottom: 1px solid #edf1f3; font-size: 10px; }
+    .audit-entry time { color: var(--muted); }
+    .audit-entry strong { display: block; }
+    .audit-entry small { color: var(--muted); display: block; margin-top: 4px; }
+    .workflow { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; counter-reset: flow; }
+    .flow-step { position: relative; padding: 13px; border: 1px solid var(--line); border-radius: 9px; min-height: 92px; }
+    .flow-step:before { counter-increment: flow; content: counter(flow); display: grid; place-items: center; width: 22px; height: 22px; margin-bottom: 9px; border-radius: 50%; background: var(--teal-soft); color: #705b16; font-weight: 750; font-size: 10px; }
+    .flow-step strong { display: block; font-size: 10px; }
+    .flow-step span { display: block; font-size: 9px; color: var(--muted); margin-top: 5px; line-height: 1.6; }
+    .capability-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .capability { border: 1px solid var(--line); border-radius: 9px; padding: 12px; }
+    .capability strong { font-size: 10px; display: block; }
+    .capability span { color: var(--muted); font-size: 9px; line-height: 1.65; display: block; margin-top: 5px; }
+    .inline-actions { display: flex; gap: 5px; }
+    .exception-pending { margin-top: 9px; padding: 8px; border-radius: 7px; background: #fff7e9; color: #8c641e; font-size: 9px; }
+    .priority { font-weight: 650; }
+    .priority.mandatory { color: #b34343; }
+    .priority.important { color: #a56a17; }
+    .priority.optional { color: #3973a3; }
+    .priority.exempt { color: #71818c; }
+    .inline-select.mandatory { color: #b34343; }
+    .inline-select.important { color: #a56a17; }
+    .inline-select.optional { color: #3973a3; }
+    .inline-select.exempt { color: #71818c; }
+    .notice { padding: 12px 14px; background: #f8f5ed; color: #6c5f37; border: 1px solid #ede7d4; border-radius: 9px; font-size: 11px; line-height: 1.7; margin-bottom: 15px; }
+    .admin-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+    .settings-list { display: grid; gap: 11px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+    .setting-row strong { display: block; font-size: 11px; }
+    .setting-row small { color: var(--muted); display: block; margin-top: 4px; font-size: 10px; }
+    .switch { width: 36px; height: 20px; border: 0; border-radius: 20px; padding: 3px; background: #b4c1c8; }
+    .switch:after { content: ""; display: block; width: 14px; height: 14px; border-radius: 50%; background: white; transition: .15s; }
+    .switch.on { background: var(--teal); }
+    .switch.on:after { transform: translateX(-16px); }
+    .empty-state { padding: 32px; text-align: center; color: var(--muted); font-size: 12px; }
+    .toast { position: fixed; bottom: 22px; left: 22px; max-width: calc(100vw - 44px); background: #31343b; color: white; padding: 12px 17px; border-radius: 9px; box-shadow: var(--shadow); font-size: 12px; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; z-index: 5; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .app-dialog { width: min(440px, calc(100vw - 30px)); border: 1px solid var(--line); border-radius: 12px; padding: 0; box-shadow: 0 20px 70px rgba(20,22,26, .24); color: var(--ink); }
+    .app-dialog::backdrop { background: rgba(20,22,26, .45); }
+    .dialog-form { padding: 20px; }
+    .dialog-form h2 { margin: 0; font-size: 16px; }
+    .dialog-message { color: var(--muted); font-size: 11px; line-height: 1.7; margin: 9px 0 14px; }
+    .dialog-fields { display: grid; gap: 10px; }
+    .dialog-fields label { display: grid; gap: 6px; color: #536776; font-size: 10px; font-weight: 700; }
+    .dialog-fields input, .dialog-fields select, .dialog-fields textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 9px; font: inherit; font-size: 11px; color: var(--ink); }
+    .dialog-actions { display: flex; justify-content: flex-start; gap: 8px; margin-top: 16px; }
+    .mobile-menu { display: none; }
+    @media (max-width: 1050px) {
+      .sidebar { width: 220px; flex-basis: 220px; }
+      .content { padding-right: 22px; padding-left: 22px; }
+      .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 760px) {
+      .sidebar { width: 68px; flex-basis: 68px; padding: 17px 9px; }
+      .brand { padding: 0 4px 20px; justify-content: center; }
+      .brand-copy, .nav-label, .nav button .nav-text, .help-card, .user-copy, .nav-count { display: none; }
+      .nav button { justify-content: center; padding: 12px 5px; }
+      .nav button.active:before { right: -9px; }
+      .nav-icon { font-size: 18px; }
+      .user-card { justify-content: center; padding: 13px 0 0; }
+      .topbar { height: 60px; padding: 0 14px; }
+      .today { display: none; }
+      .content { padding: 19px 13px 30px; }
+      .page-heading { flex-direction: column; }
+      .heading-actions { width: 100%; }
+      .heading-actions .button { flex: 1; }
+      .dashboard-grid, .admin-grid { grid-template-columns: 1fr; }
+      .entry-grid { grid-template-columns: 1fr; }
+      .workflow { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .audit-entry { grid-template-columns: 1fr; gap: 5px; }
+      .metrics { gap: 9px; }
+      .metric { padding: 13px; min-height: 116px; }
+      .metric-value { font-size: 23px; }
+      .table-tools { flex-wrap: wrap; }
+      .search { width: 100%; }
+      .global-actions { align-items: center; flex-wrap: wrap; }
+      .global-actions-label { flex: 1 1 100%; margin: 0; order: 2; }
+      .global-actions .save-state { margin-right: auto; }
+    }
+    @media print {
+      body { background: white; }
+      .sidebar, .topbar, .global-actions, .heading-actions, .table-tools, .text-link, .row-action, .no-print, .section-menu, .app-dialog { display: none !important; }
+      .app, .main, .content { display: block; width: 100%; max-width: none; padding: 0; margin: 0; }
+      .section-view { display: none !important; }
+      .section-view.active { display: block !important; }
+      .panel, .metric { box-shadow: none; border: 1px solid #d9dfe2; break-inside: avoid; }
+      .table-panel { margin-top: 12px; }
+      th, td { padding: 7px; font-size: 9px; }
+      .page-heading { margin-bottom: 15px; }
+      h1 { font-size: 18px; }
+    }
+  .button.primary{color:#1f2227!important}.button.primary:hover{background:#c29f2c!important}.brand-mark{background:#d3af37}</style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/icon.png" alt="SAM SMART" width="39" height="39" style="border-radius:10px;display:block;flex:0 0 39px">
+        <div class="brand-copy"><div class="brand-name">SAM SMART</div><div class="brand-caption">Audit Agent · الامتثال المالي</div></div>
+      </div>
+      <div class="nav-label">مساحة العمل</div>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <button class="active" data-view="dashboard"><span class="nav-icon">▦</span><span class="nav-text">لوحة التحكم</span></button>
+        <button data-view="entry"><span class="nav-icon">＋</span><span class="nav-text">تسجيل قيد جديد</span></button>
+        <button data-view="transactions"><span class="nav-icon">▤</span><span class="nav-text">القيود والمعاملات</span></button>
+        <button data-view="policies"><span class="nav-icon">◎</span><span class="nav-text">السياسات والمستندات</span></button>
+        <button data-view="departments"><span class="nav-icon">▥</span><span class="nav-text">الأقسام</span></button>
+        <button data-view="reports"><span class="nav-icon">▧</span><span class="nav-text">التقارير</span></button>
+        <button data-view="audit"><span class="nav-icon">◷</span><span class="nav-text">سجل الإجراءات</span></button>
+        <button data-view="method"><span class="nav-icon">◇</span><span class="nav-text">آلية النظام والحوكمة</span></button>
+      </nav>
+      <div class="nav-label">الإدارة</div>
+      <nav class="nav" aria-label="الإدارة">
+        <button data-view="admin"><span class="nav-icon">⚙</span><span class="nav-text">إعدادات المدير</span></button>
+      </nav>
+      <div class="side-bottom">
+        <div class="help-card"><strong>نسخة تجريبية</strong>البيانات المعروضة للتجربة فقط، ويمكن تعديل أولويات المستندات من شاشة السياسات.<a href="batch.html" style="display:block;margin-top:8px;color:#dec881;text-decoration:underline">مثال: فحص دفعة أكتوبر</a><a href="index.html#trial" style="display:block;margin-top:4px;color:#dec881;text-decoration:underline">اطلب تجربة على بياناتك</a></div>
+        <div class="user-card"><div class="avatar">ح</div><div class="user-copy"><div class="user-name">حسام السيد</div><div class="user-role">مدير النظام</div></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb"><a href="index.html" style="color:inherit">الموقع</a> <span style="color:#b5c1c8">/</span> <strong id="breadcrumb">لوحة التحكم</strong></div>
+        <div class="top-actions"><span class="today" id="today"></span><button class="notification" aria-label="الإشعارات">♧</button><span class="admin-tag">● مدير النظام</span></div>
+      </header>
+      <div class="content">
+        <div class="global-actions no-print">
+          <span class="global-actions-label">الحفظ التلقائي لتعديلات الملخص عند مغادرة الخلية</span>
+          <details class="backup-dropdown" id="backup-dropdown">
+            <summary class="button primary">🗂️ إدارة نسخة العمل</summary>
+            <div class="backup-menu" role="menu" aria-label="إدارة نسخة العمل">
+              <button class="button" id="save-full-html" role="menuitem">🗂️ حفظ الملف كاملاً مع البيانات</button>
+              <button class="button" id="backup-json" role="menuitem">نسخة احتياطية JSON</button>
+              <button class="button" id="restore-json" role="menuitem">استعادة JSON</button>
+              <button class="button" id="load-demo-data" role="menuitem">🧪 تحميل بيانات تجريبية</button>
+              <button class="button danger" id="clear-all-data" role="menuitem">🗑️ تفريغ بيانات العمل</button>
+            </div>
+          </details>
+          <span class="save-state" id="save-state" aria-live="polite">محلي</span>
+          <input id="restore-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <section class="section-view active" id="view-dashboard" data-title="لوحة التحكم">
+          <div class="page-heading">
+            <div><h1>لوحة التحكم</h1><div class="subtitle">نظرة عامة تجريبية على الامتثال المالي وحالة المستندات في الأقسام.</div></div>
+            <div class="heading-actions"><button class="button" data-export="excel">⇩ تصدير Excel</button><button class="button" data-export="pdf">▣ تصدير PDF</button><button class="button primary" data-view-link="entry">＋ معاملة جديدة</button></div>
+          </div>
+          <div class="metrics">
+            <article class="metric"><div class="metric-top"><span>إجمالي المعاملات</span><span class="metric-icon">▤</span></div><div class="metric-value" id="metric-total">1,284</div><div class="metric-note"><span class="trend">↑ 8.4%</span> مقارنة بالشهر الماضي</div></article>
+            <article class="metric"><div class="metric-top"><span>معدل الامتثال العام</span><span class="metric-icon">◉</span></div><div class="metric-value">78%</div><div class="metric-note"><span class="trend">↑ 4.2%</span> تحسن عن الشهر الماضي</div></article>
+            <article class="metric"><div class="metric-top"><span>معاملات مكتملة</span><span class="metric-icon">✓</span></div><div class="metric-value" id="metric-complete">1,002</div><div class="metric-note">جاهزة للمراجعة والاعتماد</div></article>
+            <article class="metric"><div class="metric-top"><span>تحتاج استكمالاً</span><span class="metric-icon" style="color:#bb7c1e;background:#fff3df">!</span></div><div class="metric-value" id="metric-pending">282</div><div class="metric-note">تتطلب متابعة المستندات الناقصة</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><div class="panel-title">حركة المعاملات والامتثال</div><div class="panel-sub">آخر 6 أشهر · بيانات تجريبية</div></div><select class="filter-select" aria-label="الفترة"><option>آخر 6 أشهر</option><option>هذا العام</option></select></div>
+              <div class="chart" aria-label="رسم توضيحي لحركة المعاملات">
+                <div class="chart-col"><div class="bar-pair"><i class="bar" style="height:52%"></i><i class="bar primary-bar" style="height:67%"></i></div><span class="chart-label">مايو</span></div>
+                <div class="chart-col"><div class="bar-pair"><i class="bar" style="height:58%"></i><i class="bar primary-bar" style="height:61%"></i></div><span class="chart-label">يونيو</span></div>
+                <div class="chart-col"><div class="bar-pair"><i class="bar" style="height:63%"></i><i class="bar primary-bar" style="height:74%"></i></div><span class="chart-label">يوليو</span></div>
+                <div class="chart-col"><div class="bar-pair"><i class="bar" style="height:57%"></i><i class="bar primary-bar" style="height:70%"></i></div><span class="chart-label">أغسطس</span></div>
+                <div class="chart-col"><div class="bar-pair"><i class="bar" style="height:72%"></i><i class="bar primary-bar" style="height:83%"></i></div><span class="chart-label">سبتمبر</span></div>
+                <div class="chart-col"><div class="bar-pair"><i class="bar" style="height:79%"></i><i class="bar primary-bar" style="height:91%"></i></div><span class="chart-label">أكتوبر</span></div>
+              </div>
+              <div class="legend"><span><i></i>معاملات تمت مراجعتها</span><span><i class="legend-light"></i>معاملات مستلمة</span></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><div class="panel-title">مؤشر الامتثال</div><div class="panel-sub">ملخص حالة المستندات الحالية</div></div><button class="text-link" data-view-link="reports">التفاصيل</button></div>
+              <div class="score-wrap"><div class="score-ring"><div class="score-center"><strong>78%</strong><span>الامتثال العام</span></div></div></div>
+              <div class="score-breakdown">
+                <div class="score-row"><span><i class="status-dot"></i>مكتملة المستندات</span><strong>1,002</strong></div>
+                <div class="score-row"><span><i class="status-dot warn"></i>بانتظار مستندات</span><strong>241</strong></div>
+                <div class="score-row"><span><i class="status-dot bad"></i>تحتاج مراجعة</span><strong>41</strong></div>
+              </div>
+            </article>
+          </div>
+          <article class="panel table-panel">
+            <div class="panel-heading"><div><div class="panel-title">أحدث المعاملات</div><div class="panel-sub">آخر ما تم تسجيله في النظام</div></div><button class="text-link" data-view-link="transactions">عرض جميع المعاملات ←</button></div>
+            <div class="table-wrap"><table><thead><tr><th>رقم القيد</th><th>العملية</th><th>القسم</th><th>التاريخ</th><th>المبلغ</th><th>الامتثال</th><th>الحالة</th></tr></thead><tbody id="dashboard-rows"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="section-view" id="view-entry" data-title="تسجيل قيد جديد">
+          <div class="page-heading"><div><h1>تسجيل قيد جديد</h1><div class="subtitle">اختر المعيار؛ ستظهر أطراف القيد والمستندات والقواعد المشروطة تلقائياً.</div></div><div class="heading-actions"><button class="button" data-view-link="policies">عرض المعايير</button><button class="button" data-view-link="audit">سجل الإجراءات</button></div></div>
+          <div class="entry-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><div class="panel-title">بيانات العملية</div><div class="panel-sub">المعالجة محلية للتجربة فقط، ولا تُرحّل إلى ERP.</div></div><span class="admin-tag">مسودة تجريبية</span></div>
+              <div class="form-grid">
+                <div class="field full"><label for="entry-policy">نوع العملية / المعيار</label><select id="entry-policy"></select></div>
+                <div class="field"><label for="entry-amount">المبلغ</label><input id="entry-amount" type="number" min="0" step="0.01" value="150000"></div>
+                <div class="field"><label for="entry-currency">العملة</label><select id="entry-currency"><option value="EGP">جنيه مصري (ج.م)</option><option value="USD">دولار أمريكي (USD)</option></select></div>
+                <div class="field"><label for="entry-date">تاريخ العملية</label><input id="entry-date" type="date" value="2026-10-23"></div>
+                <div class="field"><label for="entry-department">القسم</label><select id="entry-department"></select></div>
+                <div class="field full"><label for="entry-description">وصف العملية / المورد</label><input id="entry-description" placeholder="مثال: شراء سيارة من المورد التجريبي"></div>
+                <div class="field"><label for="entry-contract-price">السعر المرجعي بالعقد (اختياري)</label><input id="entry-contract-price" type="number" min="0" step="0.01" placeholder="أدخل السعر للمقارنة"></div>
+                <div class="field"><label for="entry-discount">خصم الدفع المبكر المحتمل %</label><input id="entry-discount" type="number" min="0" max="100" step="0.1" value="2"></div>
+                <div class="field full"><label for="entry-nature">طبيعة المصروف — اقتراح مبدئي</label><select id="entry-nature"><option value="unknown">غير محدد — تحقق بشري مطلوب</option><option value="capex">رأسمالي (CAPEX)</option><option value="opex">تشغيلي (OPEX)</option><option value="intangible">أصل غير ملموس</option></select></div>
+              </div>
+              <div id="conditional-alerts"></div>
+              <div class="accounts-box"><div class="account-side"><strong>الجانب المدين المقترح</strong><div id="entry-debit"></div></div><div class="account-side"><strong>الجانب الدائن المقترح</strong><div id="entry-credit"></div></div></div>
+              <div class="score-row"><span>السند المعياري</span><strong id="entry-voucher"></strong></div>
+              <hr class="divider">
+              <div class="panel-heading"><div><div class="panel-title">المستندات المطلوبة لهذا القيد</div><div class="panel-sub">الأوزان: إلزامي 3 · مهم 2 · اختياري 1 · مستثنى 0.</div></div></div>
+              <div id="entry-documents" class="docs-list"></div>
+              <hr class="divider">
+              <div class="form-grid">
+                <div class="field"><label for="entry-document-select">إرفاق مستند إلى المتطلب</label><select id="entry-document-select"></select></div>
+                <div class="field"><label for="entry-file">اختيار ملفات (محاكاة محلية)</label><input id="entry-file" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff"></div>
+                <div class="field full"><button class="button" id="attach-document">إضافة الملفات المحددة</button><small class="panel-sub">لا تُرفع الملفات إلى خادم ولا يجري استخراج نصوصها في هذا النموذج.</small></div>
+              </div>
+              <div class="heading-actions" style="margin-top:15px"><button class="button primary" id="save-transaction">حفظ المسودة وفحص الامتثال</button><button class="button dark" id="post-transaction">طلب الترحيل بعد الفحص</button><button class="button" id="new-entry">مسح النموذج</button></div>
+            </article>
+            <div style="display:grid;gap:15px;align-content:start">
+              <article class="panel"><div class="panel-heading"><div><div class="panel-title">نتيجة الفحص الفوري</div><div class="panel-sub">تطبيق قواعد المعيار على المستندات المحددة.</div></div></div><div class="result-card"><div class="result-score" id="entry-score">60%</div><div class="result-note" id="entry-status">ناقص — استكمل المستندات المطلوبة.</div><div class="risk-banner risk-medium" id="entry-risk">مستوى المخاطر: متوسط</div></div><div class="score-breakdown" id="entry-summary" style="margin-top:13px"></div><div class="notice" id="entry-recommendation" style="margin:13px 0 0"></div></article>
+              <article class="panel"><div class="panel-heading"><div><div class="panel-title">فحوص مالية مساعدة</div><div class="panel-sub">مؤشرات توضيحية؛ لا توجد بيانات مورد أو سوق حقيقية.</div></div></div><div class="score-breakdown"><div class="score-row"><span>انحراف السعر عن العقد</span><strong id="price-variance">—</strong></div><div class="score-row"><span>خصم دفع مبكر محتمل</span><strong id="early-savings">—</strong></div><div class="score-row"><span>فحص المورد / قوائم العقوبات</span><strong class="status pending">غير متصل — يلزم تكامل موثوق</strong></div></div><div class="result-note">لا تعتمد على فحص أو توفير قبل ربط مصادر موثوقة ومراجعة مختص.</div></article>
+              <article class="panel"><div class="panel-heading"><div><div class="panel-title">الاستثناءات والمراجعة البشرية</div><div class="panel-sub">لا يُحتسب الاستثناء إلا بعد تسجيل سببه واعتماده.</div></div></div><div id="exception-queue" class="settings-list"><div class="empty-state">لا توجد طلبات استثناء معلقة.</div></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-view" id="view-transactions" data-title="القيود والمعاملات">
+          <div class="page-heading"><div><h1>القيود والمعاملات</h1><div class="subtitle">متابعة القيود وحالة مستنداتها قبل الاعتماد والترحيل.</div></div><div class="heading-actions"><button class="button" data-export="excel">⇩ تصدير Excel</button><button class="button" data-export="pdf">▣ تصدير PDF</button><button class="button primary" id="add-transaction">＋ إضافة معاملة</button></div></div>
+          <div class="panel table-panel" style="margin-top:0">
+            <div class="panel-heading"><div><div class="panel-title">سجل المعاملات</div><div class="panel-sub" id="transaction-count"></div></div><div class="table-tools"><input class="search" id="transaction-search" placeholder="ابحث برقم القيد أو العملية أو القسم..." aria-label="البحث في المعاملات"><select id="transaction-filter" class="filter-select" aria-label="تصفية الحالة"><option value="all">جميع الحالات</option><option value="مكتمل">مكتمل</option><option value="ناقص (إلزامي)">نقص إلزامي</option><option value="ناقص (مهم)">نقص مهم أو اختياري</option></select></div></div>
+            <div class="table-wrap"><table><thead><tr><th>رقم القيد</th><th>العملية</th><th>القسم</th><th>التاريخ</th><th>المبلغ</th><th>الامتثال</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="transaction-rows"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="section-view" id="view-policies" data-title="السياسات والمستندات">
+          <div class="page-heading"><div><h1>السياسات والمستندات</h1><div class="subtitle">إدارة المعايير والحسابات والسندات ومتطلبات المستندات لكل دورة.</div></div><div class="heading-actions"><button class="button" data-export="excel">⇩ تصدير Excel</button><button class="button" data-export="pdf">▣ تصدير PDF</button><button class="button" id="edit-policy-accounts">تعديل الحسابات</button><button class="button danger" id="delete-policy-type">حذف المعيار</button><button class="button" id="add-policy-document">＋ إضافة مستند</button><button class="button primary" id="add-policy">＋ إضافة معيار</button><button class="button dark" id="save-policies">✓ حفظ التعديلات</button></div></div>
+          <div class="notice">يمكن لمدير النظام تعديل أولوية أي مستند. التعديلات في هذا النموذج التجريبي تُحفظ على هذا المتصفح فقط ولا تُرسل إلى خادم.</div>
+          <article class="panel table-panel" style="margin-top:0">
+            <div class="panel-heading"><div><div class="panel-title">مصفوفة المتطلبات المستندية</div><div class="panel-sub">عدّل الأولوية ثم احفظها محلياً على هذا المتصفح.</div></div><select id="policy-filter" class="filter-select" aria-label="تصفية نوع العملية"><option value="all">جميع العمليات</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>نوع العملية / رمز المعيار</th><th>المستند</th><th>الأولوية</th><th>الوزن</th><th>الوصف</th><th>إجراء</th></tr></thead><tbody id="policy-rows"></tbody></table></div>
+            <hr class="divider">
+            <div class="panel-heading"><div><div class="panel-title">أطراف القيد والسند المعياري</div><div class="panel-sub">ملخص حسابات المعيار المختار في المرشح أعلاه.</div></div></div>
+            <div id="policy-account-summary" class="accounts-box"></div>
+          </article>
+        </section>
+
+        <section class="section-view" id="view-departments" data-title="الأقسام">
+          <div class="page-heading"><div><h1>الأقسام</h1><div class="subtitle">مؤشرات المعاملات والامتثال لكل قسم في المنشأة.</div></div><div class="heading-actions"><button class="button" data-export="excel">⇩ تصدير Excel</button><button class="button" data-export="pdf">▣ تصدير PDF</button><button class="button primary" id="add-department">＋ إضافة قسم</button></div></div>
+          <div class="metrics" id="department-metrics"></div>
+          <article class="panel table-panel" style="margin-top:0"><div class="panel-heading"><div><div class="panel-title">ملخص الأقسام</div><div class="panel-sub">الخلايا الصفراء قابلة للتحرير؛ احفظ تعديلك تلقائياً عند مغادرة الخلية.</div></div><span class="save-state" id="department-save-state">التعديل التلقائي مفعّل</span></div><div class="table-wrap"><table><thead><tr><th>القسم</th><th>المسؤول</th><th>المعاملات</th><th>مكتملة</th><th>بانتظار مستندات</th><th>معدل الامتثال</th><th>إجراء</th></tr></thead><tbody id="department-rows"></tbody><tfoot id="department-totals"></tfoot></table></div></article>
+        </section>
+<section class="section-view" id="view-reports" data-title="التقارير">
+          <div class="page-heading"><div><h1>تقارير الامتثال</h1><div class="subtitle">ملخص تنفيذي لحالة المستندات ومصادر المخاطر في الأقسام.</div></div><div class="heading-actions"><button class="button" data-export="excel">⇩ تصدير Excel</button><button class="button primary" data-export="pdf">▣ تصدير PDF</button></div></div>
+          <div class="metrics"><article class="metric"><div class="metric-top"><span>نسبة اكتمال المستندات</span><span class="metric-icon">✓</span></div><div class="metric-value">78%</div><div class="metric-note">من إجمالي المعاملات التجريبية</div></article><article class="metric"><div class="metric-top"><span>نواقص مستندات إلزامية</span><span class="metric-icon" style="color:#bb7c1e;background:#fff3df">!</span></div><div class="metric-value">41</div><div class="metric-note">تحتاج متابعة عاجلة</div></article><article class="metric"><div class="metric-top"><span>نواقص مستندات مهمة</span><span class="metric-icon">▤</span></div><div class="metric-value">241</div><div class="metric-note">تتطلب استكمالاً قبل الاعتماد</div></article><article class="metric"><div class="metric-top"><span>استثناءات معتمدة</span><span class="metric-icon">◇</span></div><div class="metric-value">18</div><div class="metric-note">تم اعتمادها من المدير المالي</div></article></div>
+          <article class="panel table-panel" style="margin-top:0"><div class="panel-heading"><div><div class="panel-title">المعاملات الأعلى أولوية للمتابعة</div><div class="panel-sub">المعاملات منخفضة الامتثال أو التي ينقصها مستند إلزامي.</div></div></div><div class="table-wrap"><table><thead><tr><th>رقم القيد</th><th>العملية</th><th>القسم</th><th>المبلغ</th><th>الامتثال</th><th>النواقص</th><th>المخاطر</th><th>الحالة</th></tr></thead><tbody id="report-rows"></tbody></table></div></article>
+        </section>
+
+        <section class="section-view" id="view-admin" data-title="إعدادات المدير">
+          <div class="page-heading"><div><h1>إعدادات المدير</h1><div class="subtitle">إعدادات التحكم التجريبية وإدارة طريقة عرض بيانات النظام.</div></div><div class="heading-actions"><button class="button" data-export="excel">⇩ تصدير Excel</button><button class="button" data-export="pdf">▣ تصدير PDF</button></div></div>
+          <div class="admin-grid">
+            <article class="panel"><div class="panel-heading"><div><div class="panel-title">إعدادات مساحة العمل</div><div class="panel-sub">إعدادات محلية للنسخة التجريبية</div></div></div><div class="settings-list">
+              <div class="setting-row"><div><strong>إظهار البيانات التجريبية</strong><small>عرض معاملات وأقسام تجريبية في اللوحة.</small></div><button class="switch on" aria-label="إظهار البيانات التجريبية"></button></div>
+              <div class="setting-row"><div><strong>التنبيه عن المستندات الإلزامية</strong><small>إبراز القيود التي لا يمكن اعتمادها لوجود نقص.</small></div><button class="switch on" aria-label="التنبيه عن المستندات"></button></div>
+              <div class="setting-row"><div><strong>حفظ تعديلات السياسات محلياً</strong><small>حفظ تغييرات الأولويات على هذا المتصفح.</small></div><button class="switch on" aria-label="حفظ السياسات محلياً"></button></div>
+            </div></article>
+            <article class="panel"><div class="panel-heading"><div><div class="panel-title">صلاحيات النموذج</div><div class="panel-sub">المستخدم الحالي: حسام السيد</div></div></div><div class="settings-list">
+              <div class="setting-row"><div><strong>مدير النظام</strong><small>تعديل أولويات المستندات وإعدادات العرض.</small></div><span class="status complete">مفعّل</span></div>
+              <div class="setting-row"><div><strong>تصدير التقارير</strong><small>Excel للبيانات وPDF عبر نافذة الطباعة.</small></div><span class="status complete">مفعّل</span></div>
+              <div class="setting-row"><div><strong>نطاق البيانات</strong><small>بيانات تجريبية محلية؛ لا يوجد اتصال بـERP.</small></div><span class="status pending">نموذج أولي</span></div>
+            </div></article>
+          </div>
+          <div class="notice" style="margin-top:16px">هذه واجهة أمامية تجريبية فقط. لا تتضمن تسجيل دخول فعلياً، أو قاعدة بيانات، أو تكاملاً مع نظام ERP، ولا ينبغي استخدامها لاتخاذ قرارات محاسبية أو ضريبية حقيقية. ISO/IEC 42001 وGDPR أهداف حوكمة هنا، وليسا شهادة امتثال.</div>
+        </section>
+
+        <section class="section-view" id="view-audit" data-title="سجل الإجراءات">
+          <div class="page-heading"><div><h1>سجل إجراءات الوكيل</h1><div class="subtitle">أثر تجريبي قابل للتصدير يوضح الإجراء والسبب والسياسة المرتبطة به.</div></div><div class="heading-actions"><button class="button" data-export="excel">⇩ تصدير Excel</button><button class="button" data-export="pdf">▣ تصدير PDF</button><button class="button danger" id="clear-audit">مسح السجل المحلي</button></div></div>
+          <div class="notice">السجل محفوظ في المتصفح ويمكن تعديله أو مسحه؛ لذلك ليس سجلاً رقابياً غير قابل للتغيير ولا يحل محل سجل خادمي محمي.</div>
+          <article class="panel"><div class="panel-heading"><div><div class="panel-title">الأحداث المسجلة</div><div class="panel-sub" id="audit-count"></div></div></div><div id="audit-entries" class="audit-list"></div></article>
+        </section>
+
+        <section class="section-view" id="view-method" data-title="آلية النظام والحوكمة">
+          <div class="page-heading"><div><h1>آلية النظام والحوكمة</h1><div class="subtitle">من معيار الإدارة المالية إلى نتيجة امتثال قابلة للمراجعة.</div></div><div class="heading-actions"><button class="button" data-view-link="entry">ابدأ تسجيل قيد</button></div></div>
+          <article class="panel"><div class="panel-heading"><div><div class="panel-title">مسار المحاسب والمدير المالي</div><div class="panel-sub">سير العمل المقترح — المعروض هنا محاكاة وليست تكاملاً إنتاجياً.</div></div></div><div class="workflow">
+            <div class="flow-step"><strong>تهيئة المعيار</strong><span>تعريف نوع العملية والحسابات والسند والمستندات والأوزان والحدود المشروطة.</span></div>
+            <div class="flow-step"><strong>تسجيل القيد</strong><span>اختيار المعيار وإدخال المبلغ والقسم والتاريخ وإرفاق المستندات.</span></div>
+            <div class="flow-step"><strong>فحص القواعد</strong><span>تطبيق الشروط وحساب النقاط والنواقص ومؤشرات المخاطر التوضيحية.</span></div>
+            <div class="flow-step"><strong>مراجعة بشرية</strong><span>مراجعة المدير للطلب والاستثناءات والأدلة قبل اعتماد الإجراء.</span></div>
+          </div></article>
+          <div class="dashboard-grid" style="margin-top:15px">
+            <article class="panel"><div class="panel-heading"><div><div class="panel-title">مهارات الامتثال المقترحة</div><div class="panel-sub">حدود النموذج الأولي موضحة لكل مهارة.</div></div></div><div class="capability-grid">
+              <div class="capability"><strong>فهم المعاملة وربط الحسابات</strong><span>المصفوفة تعرض الحسابات المقترحة؛ تصنيف CAPEX/OPEX هنا إدخال يدوي إرشادي، وليس فهماً دلالياً أو رأياً محاسبياً آلياً.</span></div>
+              <div class="capability"><strong>التحقق من المستندات</strong><span>مطابقة حالة المستندات المحددة بالقواعد. OCR والتحقق من أصالة الفاتورة غير مفعّلين.</span></div>
+              <div class="capability"><strong>القواعد المشروطة</strong><span>عقد شراء للأصول فوق 100,000 ج.م، وموافقات مشتريات فوق 250,000 دولار. الحدود تجريبية.</span></div>
+              <div class="capability"><strong>الانحراف والتوفير</strong><span>حساب فرق السعر والخصم المحتمل من المدخلات اليدوية فقط، دون بيانات سوق.</span></div>
+              <div class="capability"><strong>فحص المورد والمخاطر الخارجية</strong><span>غير متصل؛ يلزم مزود بيانات موثوق ومراجعة مصدر الفحص وتاريخه.</span></div>
+              <div class="capability"><strong>أثر الإجراءات</strong><span>تسجيل محلي للأحداث؛ بيئة الإنتاج تحتاج صلاحيات فعلية وسجل خادم محمياً.</span></div>
+            </div></article>
+            <article class="panel"><div class="panel-heading"><div><div class="panel-title">بنية تقنية مقترحة للإنتاج</div><div class="panel-sub">اختيارات أولية تخضع لمتطلبات المؤسسة والمراجعة الأمنية.</div></div></div><div class="settings-list">
+              <div class="setting-row"><div><strong>الخادم وقاعدة البيانات</strong><small>FastAPI أو Django مع PostgreSQL؛ SQLite للتطوير.</small></div><span class="status pending">مقترح</span></div>
+              <div class="setting-row"><div><strong>OCR عربي</strong><small>اختبار Tesseract أو EasyOCR على عينات ممثلة وتقييم الدقة.</small></div><span class="status pending">غير مفعّل</span></div>
+              <div class="setting-row"><div><strong>نماذج عربية</strong><small>يمكن تقييم CAMeL Tools أو AraBERT لتصنيف النصوص واستخراج الكيانات؛ واختبار نموذج لغوي خاص لاستخراج بنود العقود بإحالات وثقة قابلة للقياس.</small></div><span class="status pending">غير مفعّل</span></div>
+              <div class="setting-row"><div><strong>فصل مسؤوليات الذكاء الاصطناعي</strong><small>النموذج يستخرج ويقترح فقط؛ حساب النقاط وقواعد المنع ثابتة وقابلة للتتبع، والقرار النهائي بشري.</small></div><span class="status complete">مبدأ تصميم</span></div>
+              <div class="setting-row"><div><strong>تصدير التقارير</strong><small>واجهة HTML: SheetJS للتجربة؛ خادم الإنتاج: openpyxl أو ReportLab حسب الصيغة.</small></div><span class="status pending">مقترح</span></div>
+              <div class="setting-row"><div><strong>الخصوصية والحوكمة</strong><small>العزل والتشفير والاحتفاظ وعدم التدريب تتطلب ضوابط وعقوداً قابلة للتحقق.</small></div><span class="status pending">غير معتمد</span></div>
+            </div><div class="notice" style="margin:14px 0 0">لا تدّعي هذه الصفحة توافقاً مع ISO/IEC 42001 أو GDPR أو المتطلبات الضريبية؛ يلزم تقييم التصميم والتنفيذ قانونياً وتقنياً قبل أي ادعاء امتثال.</div></article>
+          </div>
+          <article class="panel" style="margin-top:15px"><div class="panel-heading"><div><div class="panel-title">نموذج البيانات المقترح</div><div class="panel-sub">العلاقات التي تحفظ الصلة بين السياسة والقيد والمستند وقرار المراجع.</div></div><span class="status pending">تصميم منطقي — ليس قاعدة بيانات منشأة</span></div><div class="capability-grid">
+            <div class="capability"><strong>Company / Department / User</strong><span>الشركة تضم أقساماً ومستخدمين؛ في الإنتاج تُطبّق صلاحيات الدور وعزل بيانات المنشأة.</span></div>
+            <div class="capability"><strong>AccountingPolicy → Accounts / Requirements / Rules</strong><span>المعيار يعرّف الحسابات المدينة والدائنة والسند، ومتطلبات المستندات، والشروط المربوطة بالمبلغ أو العملة.</span></div>
+            <div class="capability"><strong>Transaction → Policy / Documents</strong><span>كل قيد يشير إلى نسخة معيار محددة؛ كل مرفق يشير إلى متطلبه، ومعلومات الملف وتاريخ الإرفاق ومراجعه.</span></div>
+            <div class="capability"><strong>Exemption / Approval</strong><span>طلب استثناء بسبب إلزامي، وحالة انتظار/اعتماد/رفض، وهوية المعتمد ووقته وملاحظاته.</span></div>
+            <div class="capability"><strong>AuditLog / ComplianceReport</strong><span>قرارات الفحص والتغييرات والموافقات قابلة للتتبع مع مرجع السياسة ونسختها وملخص التقرير.</span></div>
+            <div class="capability"><strong>مرحلة هذا الملف</strong><span>البيانات في الذاكرة وLocalStorage للعرض فقط؛ لا توجد قاعدة بيانات أو صلاحيات أو عزل مستأجرين فعلي.</span></div>
+          </div></article>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="app-dialog" class="app-dialog" aria-labelledby="dialog-title">
+    <form id="app-dialog-form" class="dialog-form">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-message" class="dialog-message"></p>
+      <div id="dialog-fields" class="dialog-fields"></div>
+      <div class="dialog-actions"><button type="button" class="button" id="dialog-cancel">إلغاء</button><button type="submit" class="button primary" id="dialog-submit">تأكيد</button></div>
+    </form>
+  </dialog>
+  <div id="section-menu" class="section-menu" role="menu" aria-label="أدوات القسم">
+    <button data-section-action="pdf">▣ تصدير القسم إلى PDF</button>
+    <button data-section-action="png">▧ حفظ لقطة PNG للقسم</button>
+    <button data-section-action="word">W تصدير Word منسق</button>
+    <button data-section-action="excel">▦ تصدير Excel / CSV</button>
+    <button data-section-action="print">⎙ طباعة القسم الحالي</button>
+    <button data-section-action="full-png">▧ التقاط صورة كاملة للصفحة</button>
+    <button data-section-action="json">⇩ نسخة احتياطية JSON</button>
+    <button data-section-action="restore">⇧ استعادة نسخة JSON</button>
+  </div>
+  <script type="application/json" id="embedded-state"></script>
+  <script>
+    const transactions = [
+      { id: "JE-2026-1048", policyCode: "ASSET_PURCHASE_GENERAL", title: "شراء أجهزة حاسب آلي", department: "تقنية المعلومات", date: "2026-10-23", amount: 84500, currency: "EGP", documents: ["invoice", "payment_receipt", "delivery_note"], exemptions: [] },
+      { id: "JE-2026-1047", policyCode: "ASSET_PURCHASE_GENERAL", title: "شراء أصل ثابت - سيارة", department: "الإدارة المالية", date: "2026-10-23", amount: 150000, currency: "EGP", documents: ["invoice", "payment_receipt"], exemptions: [] },
+      { id: "JE-2026-1046", policyCode: "PAYMENT_SALARIES", title: "رواتب وأجور - أكتوبر", department: "الموارد البشرية", date: "2026-10-22", amount: 426000, currency: "EGP", documents: ["payroll_register", "bank_transfer", "social_insurance", "payroll_tax"], exemptions: [] },
+      { id: "JE-2026-1045", policyCode: "POS_SALES_DAILY", title: "مبيعات نقاط البيع اليومية", department: "المبيعات", date: "2026-10-22", amount: 38250, currency: "EGP", documents: ["pos_report"], exemptions: [] },
+      { id: "JE-2026-1044", policyCode: "PROFESSIONAL_CONSULTING", title: "سداد فاتورة استشارات", department: "الإدارة المالية", date: "2026-10-21", amount: 22000, currency: "EGP", documents: [], exemptions: [] },
+      { id: "JE-2026-1043", policyCode: "VENDOR_PAYMENT", title: "تحويل بنكي لمورد", department: "المشتريات", date: "2026-10-21", amount: 67900, currency: "EGP", documents: ["vendor_invoice", "purchase_order"], exemptions: [] },
+      { id: "JE-2026-1042", policyCode: "BANK_INTEREST_ACCRUAL", title: "فوائد قروض بنكية مستحقة", department: "الإدارة المالية", date: "2026-10-20", amount: 12500, currency: "EGP", documents: [], exemptions: [] },
+      { id: "JE-2026-1041", policyCode: "BAD_DEBT_PROVISION", title: "مخصص ديون مشكوك في تحصيلها", department: "الإدارة المالية", date: "2026-10-20", amount: 31500, currency: "EGP", documents: [], exemptions: [] },
+      { id: "JE-2026-1040", policyCode: "OPERATIONAL_PURCHASE", title: "شراء مستلزمات تشغيلية", department: "المشتريات", date: "2026-10-19", amount: 7800, currency: "EGP", documents: ["vendor_invoice", "purchase_order"], exemptions: [] },
+      { id: "JE-2026-1039", policyCode: "CREDIT_SALES", title: "مبيعات آجلة", department: "المبيعات", date: "2026-10-18", amount: 93500, currency: "EGP", documents: ["sales_invoice", "credit_contract"], exemptions: [] }
+    ];
+    function makeProcess(code, title, debit, credit, voucher, docs, rules) {
+      return { code, title, debit, credit, voucher, documents: docs.map(([id, name, priority, description]) => ({ id, name, priority, description })), rules: rules || [] };
+    }
+    const processPolicies = [
+      makeProcess("ASSET_PURCHASE_GENERAL", "شراء أصل ثابت - عام", ["الأصول الثابتة", "ضريبة القيمة المضافة - مدخلات"], ["البنك", "الصندوق", "الموردون"], "سند صرف (نقدي / بنكي)", [
+        ["invoice", "فاتورة ضريبية إلكترونية", "إلزامي", "فاتورة مستوفية للبيانات الضريبية"], ["payment_receipt", "إيصال إثبات السداد", "إلزامي", "إيصال نقدي أو إثبات تحويل بنكي"], ["delivery_note", "إذن تسليم الأصل", "مهم", "إثبات استلام الأصل من المورد"]
+      ], [{ threshold: 100000, currency: "EGP", doc: ["purchase_contract", "عقد الشراء المعتمد", "مهم", "مطلوب للأصل إذا تجاوزت قيمته 100,000 ج.م"] }]),
+      makeProcess("CREDIT_SALES", "بيع بضاعة آجل", ["العملاء"], ["المبيعات", "ضريبة القيمة المضافة - مخرجات"], "فاتورة بيع آجلة", [["sales_invoice", "فاتورة ضريبية آجلة", "إلزامي", "فاتورة تتضمن تاريخ الاستحقاق"], ["credit_contract", "عقد البيع الآجل", "إلزامي", "عقد موثق وشروط السداد"], ["sales_delivery", "إذن تسليم البضاعة", "مهم", "إثبات تسليم البضاعة"]]),
+      makeProcess("PAYMENT_SALARIES", "رواتب وأجور الموظفين", ["مصروف الرواتب والأجور"], ["البنك", "التأمينات الاجتماعية", "ضرائب كسب العمل"], "قيد رواتب شهري", [["payroll_register", "كشف الرواتب المعتمد", "إلزامي", "كشف معتمد من المسؤول"], ["bank_transfer", "إذن صرف تحويل بنكي", "إلزامي", "إثبات تنفيذ التحويل"], ["social_insurance", "نماذج التأمينات 1 و2", "إلزامي", "نماذج التأمينات الدورية"], ["payroll_tax", "إقرار ضرائب المرتبات - نموذج 4", "إلزامي", "إقرار ضريبي معتمد"]]),
+      makeProcess("POS_SALES_DAILY", "مبيعات نقاط البيع اليومية", ["البنك - شبكة نقاط البيع"], ["المبيعات", "ضريبة القيمة المضافة - مخرجات"], "قيد يومية / كشف مبيعات", [["pos_report", "كشف المبيعات التفصيلي", "إلزامي", "تقرير المبيعات اليومي"], ["pos_log", "سجل نقطة البيع الإلكتروني", "إلزامي", "سجل الحركات الرقمية"], ["settlement_report", "تقرير تسوية الشبكة", "مهم", "مطابقة مبالغ التحصيل البنكي"]]),
+      makeProcess("POS_BANK_TRANSFER", "تحويل مبالغ نقاط البيع", ["البنك"], ["حساب تسوية نقاط البيع"], "إشعار تحويل بنكي", [["bank_statement", "كشف البنك", "إلزامي", "إشعار التحويل البنكي"], ["pos_settlement", "كشف تسوية نقاط البيع", "إلزامي", "مطابقة التحويل مع تقرير الشبكة"]]),
+      makeProcess("CREDIT_SALES_COLLECTION", "تحصيل مبيعات آجلة", ["البنك", "الصندوق"], ["العملاء"], "سند قبض", [["collection_receipt", "سند قبض", "إلزامي", "إثبات استلام المبلغ"], ["customer_ledger", "كشف حساب العميل", "مهم", "مطابقة الرصيد المحصل"]]),
+      makeProcess("ASSET_DISPOSAL", "بيع أصل ثابت واستبعاده", ["البنك أو العملاء", "مجمع الإهلاك"], ["الأصول الثابتة", "أرباح / خسائر استبعاد"], "قيد استبعاد أصل", [["sale_contract", "عقد بيع الأصل", "إلزامي", "عقد البيع الموقع"], ["asset_register", "سجل الأصل والإهلاك", "إلزامي", "بيانات التكلفة ومجمع الإهلاك"], ["handover", "محضر تسليم الأصل", "مهم", "إثبات التسليم للمشتري"]]),
+      makeProcess("PROFESSIONAL_CONSULTING", "مصروفات استشارات مهنية", ["مصروف الاستشارات", "ضريبة القيمة المضافة - مدخلات"], ["البنك أو الموردون"], "سند صرف / قيد مصروف", [["consulting_invoice", "فاتورة مقدم الخدمة", "إلزامي", "فاتورة ضريبية"], ["service_acceptance", "محضر استلام الخدمة", "مهم", "إثبات إنجاز الخدمة"], ["engagement_letter", "خطاب التكليف", "اختياري", "نطاق العمل والأتعاب"]]),
+      makeProcess("BANK_LOAN", "الحصول على قرض بنكي", ["البنك"], ["قرض بنكي مستحق"], "قيد استلام تمويل", [["loan_agreement", "اتفاقية القرض", "إلزامي", "الاتفاقية المعتمدة"], ["bank_credit", "إشعار إضافة التمويل", "إلزامي", "إثبات استلام التمويل"], ["repayment_schedule", "جدول السداد", "مهم", "مواعيد الأقساط والفوائد"]]),
+      makeProcess("BANK_INTEREST_ACCRUAL", "إثبات فوائد مستحقة", ["مصروف فوائد القروض"], ["فوائد مستحقة الدفع"], "قيد استحقاق فوائد", [["bank_interest", "كشف احتساب الفائدة البنكي", "إلزامي", "بيان الفائدة عن الفترة"], ["loan_schedule", "جدول سداد القرض", "مهم", "مطابقة احتساب الفائدة"]]),
+      makeProcess("BAD_DEBT_PROVISION", "مخصص ديون مشكوك في تحصيلها", ["مصروف ديون مشكوك فيها"], ["مخصص ديون مشكوك في تحصيلها"], "قيد تسوية مخصص", [["aging_report", "تحليل أعمار الديون", "إلزامي", "أرصدة العملاء حسب مدة الاستحقاق"], ["collection_evidence", "مراسلات وإجراءات التحصيل", "مهم", "الأدلة المتاحة لمحاولات التحصيل"]]),
+      makeProcess("VACATION_PROVISION", "مخصص إجازات سنوية", ["مصروف إجازات مستحقة"], ["مخصص إجازات مستحقة"], "قيد تسوية مخصص", [["leave_balance", "كشف أرصدة الإجازات", "إلزامي", "أرصدة الموظفين المعتمدة"], ["salary_basis", "أساس احتساب الأجر", "مهم", "مرجع احتساب الاستحقاق"]]),
+      makeProcess("BANK_LOAN_REPAYMENT", "سداد قسط قرض بنكي", ["قرض بنكي مستحق", "مصروف فوائد"], ["البنك"], "سند صرف بنكي", [["bank_statement", "كشف / إشعار البنك", "إلزامي", "إثبات خصم القسط"], ["repayment_schedule", "جدول السداد", "إلزامي", "تفصيل أصل القرض والفائدة"]]),
+      makeProcess("CASH_WITHDRAWAL", "سحب نقدي من البنك", ["الصندوق"], ["البنك"], "سند قبض نقدي", [["withdrawal_receipt", "إشعار السحب البنكي", "إلزامي", "إشعار خصم من الحساب"], ["cash_receipt", "سند استلام النقدية", "مهم", "إثبات إيداعها بالخزينة"]]),
+      makeProcess("VENDOR_PAYMENT", "دفع لمورد", ["الموردون"], ["البنك أو الصندوق"], "سند صرف", [["vendor_invoice", "فاتورة المورد", "إلزامي", "الفاتورة المعتمدة"], ["purchase_order", "أمر الشراء", "مهم", "طلب شراء معتمد"], ["payment_proof", "إثبات السداد", "إلزامي", "تحويل أو سند صرف"]]),
+      makeProcess("OPERATIONAL_PURCHASE", "شراء مستلزمات تشغيلية", ["مصروفات تشغيلية", "ضريبة القيمة المضافة - مدخلات"], ["الموردون أو البنك"], "سند صرف / قيد مصروف", [["vendor_invoice", "فاتورة المورد", "إلزامي", "فاتورة ضريبية مستوفاة"], ["purchase_order", "أمر الشراء المعتمد", "مهم", "طلب شراء مصرح به"], ["goods_receipt", "إذن استلام", "مهم", "إثبات استلام المواد"]]),
+      makeProcess("CUSTOMER_ADVANCE", "تحصيل دفعة مقدمة من عميل", ["البنك"], ["دفعات مقدمة من العملاء"], "سند قبض", [["advance_receipt", "إيصال / إشعار التحصيل", "إلزامي", "إثبات استلام الدفعة"], ["customer_agreement", "اتفاق العميل أو أمر البيع", "مهم", "ربط الدفعة بالعملية"]]),
+      makeProcess("SUPPLIER_ADVANCE", "صرف دفعة مقدمة لمورد", ["دفعات مقدمة للموردين"], ["البنك"], "سند صرف", [["advance_payment", "إثبات تحويل الدفعة", "إلزامي", "إشعار التحويل البنكي"], ["purchase_order", "أمر الشراء", "إلزامي", "طلب معتمد يبرر الدفعة"], ["supplier_agreement", "اتفاق المورد", "مهم", "شروط الدفعة المقدمة"]]),
+      makeProcess("SALES_RETURN", "مرتجعات ومردودات مبيعات", ["مردودات المبيعات", "ضريبة القيمة المضافة - مخرجات"], ["العملاء"], "إشعار دائن", [["credit_note", "إشعار دائن", "إلزامي", "إشعار معتمد للمرتجع"], ["return_receipt", "محضر استلام المرتجع", "مهم", "إثبات استلام البضاعة"]]),
+      makeProcess("PURCHASE_RETURN", "مرتجعات مشتريات", ["الموردون"], ["مردودات مشتريات", "ضريبة القيمة المضافة - مدخلات"], "إشعار مدين / قيد", [["supplier_credit_note", "إشعار دائن من المورد", "إلزامي", "تسوية قيمة المرتجع"], ["return_delivery", "إذن إعادة للمورد", "مهم", "إثبات تسليم البضاعة"]]),
+      makeProcess("BANK_CHARGES", "رسوم ومصاريف بنكية", ["مصروفات بنكية"], ["البنك"], "قيد تسوية بنكية", [["bank_statement", "كشف البنك", "إلزامي", "بيان الرسوم المخصومة"], ["fee_advice", "إشعار الرسوم", "اختياري", "تفصيل إضافي للرسوم"]]),
+      makeProcess("PREPAID_EXPENSE", "تسوية مصروف مقدم", ["مصروفات الفترة"], ["مصروفات مدفوعة مقدماً"], "قيد تسوية", [["prepaid_schedule", "جدول المصروفات المقدمة", "إلزامي", "توزيع التكلفة على الفترات"], ["original_invoice", "الفاتورة الأصلية", "مهم", "مرجع المصروف"]])
+    ];
+    const policies = processPolicies.flatMap(process => [...process.documents, ...process.rules.map(rule => ({
+      id: rule.doc[0], name: rule.doc[1], priority: rule.doc[2], description: rule.doc[3], conditional: true
+    }))].map(doc => ({
+      code: process.code, type: process.title, key: process.code.toLowerCase(),
+      document: doc.name, docId: doc.id, priority: doc.priority, conditional: !!doc.conditional,
+      weight: { "إلزامي": 3, "مهم": 2, "اختياري": 1, "مستثنى": 0 }[doc.priority],
+      description: doc.description
+    })));
+    const departments = [
+      { name: "الإدارة المالية", manager: "منى إبراهيم", count: 428, complete: 348, pending: 80, score: 81 },
+      { name: "المبيعات", manager: "أحمد ناصر", count: 316, complete: 242, pending: 74, score: 76 },
+      { name: "المشتريات", manager: "سارة محمود", count: 205, complete: 167, pending: 38, score: 82 },
+      { name: "الموارد البشرية", manager: "خالد فؤاد", count: 189, complete: 153, pending: 36, score: 79 },
+      { name: "تقنية المعلومات", manager: "ليلى حسن", count: 146, complete: 92, pending: 54, score: 63 }
+    ];
+    const initialTransactions = JSON.parse(JSON.stringify(transactions));
+    const initialPolicies = JSON.parse(JSON.stringify(processPolicies));
+    const initialDepartments = JSON.parse(JSON.stringify(departments));
+    const priorityWeights = { "إلزامي": 3, "مهم": 2, "اختياري": 1, "مستثنى": 0 };
+    const priorityClasses = { "إلزامي": "mandatory", "مهم": "important", "اختياري": "optional", "مستثنى": "exempt" };
+    let activeView = "dashboard";
+    let toastTimer;
+    let currentTransactionId = null;
+    let attachedFiles = {};
+    let auditLog = [];
+    let embeddedState = null;
+    let embeddedStateApplied = false;
+    let workspaceId = "sam-smart-local";
+    let restoredView = "dashboard";
+    let draftSaveTimer = 0;
+    let draftRestore = null;
+    let saveDebounce;
+function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
+    }
+    function askValues(title, message, fields, submitLabel) {
+      const dialog = document.getElementById("app-dialog");
+      const form = document.getElementById("app-dialog-form");
+      const fieldRoot = document.getElementById("dialog-fields");
+      document.getElementById("dialog-title").textContent = title;
+      document.getElementById("dialog-message").textContent = message || "";
+      document.getElementById("dialog-submit").textContent = submitLabel || "تأكيد";
+      fieldRoot.replaceChildren();
+      const controls = fields.map(field => {
+        const label = document.createElement("label");
+        label.append(document.createTextNode(field.label));
+        const control = document.createElement(field.options ? "select" : field.multiline ? "textarea" : "input");
+        control.dataset.valueField = "true";
+        if (field.options) {
+          field.options.forEach(option => {
+            const element = document.createElement("option");
+            element.value = option.value;
+            element.textContent = option.label;
+            control.append(element);
+          });
+        } else {
+          control.type = field.type || "text";
+        }
+        if (field.value !== undefined) control.value = field.value;
+        if (field.placeholder) control.placeholder = field.placeholder;
+        control.required = !!field.required;
+        label.append(control);
+        fieldRoot.append(label);
+        return control;
+      });
+      return new Promise(resolve => {
+        let settled = false;
+        const finish = value => {
+          if (settled) return;
+          settled = true;
+          if (dialog.open) dialog.close();
+          resolve(value);
+        };
+        form.onsubmit = event => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          finish(controls.map(control => control.value));
+        };
+        dialog.oncancel = event => { event.preventDefault(); finish(null); };
+        document.getElementById("dialog-cancel").onclick = () => finish(null);
+        dialog.showModal();
+        if (controls[0]) controls[0].focus();
+      });
+    }
+    async function askValue(title, message, value, required) {
+      const result = await askValues(title, message, [{ label: title, value, required: !!required }], "حفظ");
+      return result ? result[0] : null;
+    }
+    function money(value, currency) {
+      const code = currency === "USD" ? "USD" : "EGP";
+      return new Intl.NumberFormat("ar-EG", { style: "currency", currency: code, maximumFractionDigits: 2 }).format(value);
+    }
+    function statusClass(status) { return status === "مكتمل" ? "complete" : status.includes("إلزامي") || status === "مراجعة" ? "review" : "pending"; }
+    function statusMarkup(status) { return '<span class="status ' + statusClass(status) + '">' + status + '</span>'; }
+    function complianceMarkup(value) { return '<span class="progress-label">' + value + '%</span><span class="progress"><span style="width:' + value + '%"></span></span>'; }
+    function getProcess(code) { return processPolicies.find(process => process.code === code); }
+    function getRequirements(code, amount, currency) {
+      const process = getProcess(code);
+      if (!process) return [];
+      const requirements = process.documents.map(document => ({ ...document }));
+      const activeRule = process.rules.find(rule => rule.currency === currency && amount > rule.threshold);
+      if (activeRule) {
+        const contract = activeRule.doc;
+        requirements.push({ id: contract[0], name: contract[1], priority: contract[2], description: contract[3], conditional: true });
+      }
+      if (currency === "USD" && amount > 250000 && ["ASSET_PURCHASE_GENERAL", "VENDOR_PAYMENT", "OPERATIONAL_PURCHASE", "SUPPLIER_ADVANCE"].includes(code)) {
+        requirements.push(
+          { id: "procurement_approval", name: "موافقة رئيس قسم المشتريات", priority: "إلزامي", description: "مطلوبة للمعاملة التي تتجاوز 250,000 دولار" },
+          { id: "single_source_waiver", name: "نموذج استثناء المصدر الوحيد", priority: "إلزامي", description: "يُطلب إذا كان الشراء من مصدر وحيد وفق السياسة" }
+        );
+      }
+      return requirements;
+    }
+    function analyzeTransaction(transaction) {
+      if (!getProcess(transaction.policyCode)) {
+        const missing = [{ id: "policy", name: "معيار عملية معروف", priority: "إلزامي", description: "اختر معياراً موجوداً في مصفوفة السياسات." }];
+        transaction.compliance = 0;
+        transaction.status = "معيار غير معروف";
+        transaction.missing = missing[0].name;
+        transaction.missingMandatory = [missing[0].name];
+        transaction.risk = "عالٍ";
+        return { requirements: missing, missing, missingMandatory: missing, score: 0, status: transaction.status, risk: "عالٍ", earned: 0, total: 3 };
+      }
+      const requirements = getRequirements(transaction.policyCode, Number(transaction.amount) || 0, transaction.currency || "EGP");
+      const uploaded = new Set(transaction.documents || []);
+      const exemptions = transaction.exemptions || [];
+      const applicable = requirements.filter(document => document.priority !== "مستثنى");
+      const total = applicable.reduce((sum, document) => sum + priorityWeights[document.priority], 0);
+      let earned = 0;
+      const missing = [];
+      const missingMandatory = [];
+      requirements.forEach(document => {
+        if (document.priority === "مستثنى") return;
+        const exemption = exemptions.find(item => item.docId === document.id && item.status === "approved");
+        if (uploaded.has(document.id) || exemption) earned += priorityWeights[document.priority];
+        else {
+          missing.push(document);
+          if (document.priority === "إلزامي") missingMandatory.push(document);
+        }
+      });
+      const score = total === 0 ? 100 : Math.round(earned / total * 100);
+      const status = score === 100 ? "مكتمل" : missingMandatory.length ? "ناقص (إلزامي)" : "ناقص (مهم)";
+      const risk = missingMandatory.length || score < 50 ? "عالٍ" : score < 80 ? "متوسط" : "منخفض";
+      transaction.compliance = score;
+      transaction.status = status;
+      transaction.missing = missing.length ? missing.map(document => document.name).join("، ") : "—";
+      transaction.missingMandatory = missingMandatory.map(document => document.name);
+      transaction.risk = risk;
+      return { requirements, missing, missingMandatory, score, status, risk, earned, total };
+    }
+    function recordAudit(action, details, policy) {
+      auditLog.unshift({ at: new Date().toISOString(), actor: "حسام السيد (تجريبي)", action, details, policy: policy || "—" });
+      auditLog = auditLog.slice(0, 250);
+      renderAudit();
+      persistAppState();
+    }
+    function persistTransactions() {
+      persistAppState();
+    }
+    function makeWorkspaceId() {
+      return window.crypto?.randomUUID ? window.crypto.randomUUID() : "sam-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+    }
+    function deepCopy(value) { return JSON.parse(JSON.stringify(value)); }
+    function getAppState() {
+      const draft = activeView === "entry" ? {
+        ...currentEntry(),
+        contractPrice: document.getElementById("entry-contract-price").value,
+        discount: document.getElementById("entry-discount").value,
+        nature: document.getElementById("entry-nature").value
+      } : draftRestore;
+      return {
+        format: "SAM-SMART-HTML-BACKUP",
+        version: 1,
+        workspaceId,
+        savedAt: new Date().toISOString(),
+        currentView: activeView,
+        transactions: deepCopy(transactions),
+        policies: deepCopy(processPolicies),
+        departments: deepCopy(departments),
+        auditLog: deepCopy(auditLog),
+draft: draft ? deepCopy(draft) : null,
+        policyFilter: document.getElementById("policy-filter").value,
+        transactionSearch: document.getElementById("transaction-search").value,
+        transactionFilter: document.getElementById("transaction-filter").value,
+        settings: [...document.querySelectorAll(".switch")].map(button => button.classList.contains("on"))
+      };
+    }
+    function validateAppState(state) {
+      if (!state || state.format !== "SAM-SMART-HTML-BACKUP" || state.version !== 1) throw new Error("صيغة النسخة الاحتياطية أو إصدارها غير مدعوم.");
+      if (!Array.isArray(state.transactions) || !Array.isArray(state.policies) || !Array.isArray(state.departments) || !Array.isArray(state.auditLog)) throw new Error("النسخة الاحتياطية ناقصة أو تالفة.");
+      if (!state.policies.every(process => process && typeof process.code === "string" && typeof process.title === "string" && Array.isArray(process.debit) && Array.isArray(process.credit) && Array.isArray(process.documents) && Array.isArray(process.rules))) throw new Error("تحتوي النسخة على معيار غير صالح.");
+      if (!state.transactions.every(item => item && typeof item.id === "string" && typeof item.policyCode === "string" && Array.isArray(item.documents))) throw new Error("تحتوي النسخة على معاملة غير صالحة.");
+      if (!state.departments.every(dept => dept && typeof dept.name === "string" && Number.isFinite(Number(dept.count)) && Number.isFinite(Number(dept.complete)))) throw new Error("تحتوي النسخة على ملخص قسم غير صالح.");
+    }
+    function hydrateState(state) {
+      validateAppState(state);
+      processPolicies.splice(0, processPolicies.length, ...deepCopy(state.policies));
+      policies.splice(0, policies.length, ...processPolicies.flatMap(process => [...process.documents, ...process.rules.map(rule => ({
+        id: rule.doc[0], name: rule.doc[1], priority: rule.doc[2], description: rule.doc[3], conditional: true
+      }))].map(doc => ({
+        code: process.code, type: process.title, key: process.code.toLowerCase(), document: doc.name,
+        docId: doc.id, priority: doc.priority, conditional: !!doc.conditional,
+        weight: priorityWeights[doc.priority], description: doc.description
+      }))));
+      transactions.splice(0, transactions.length, ...deepCopy(state.transactions));
+      departments.splice(0, departments.length, ...deepCopy(state.departments));
+      auditLog = deepCopy(state.auditLog);
+workspaceId = state.workspaceId || makeWorkspaceId();
+      draftRestore = state.draft ? deepCopy(state.draft) : null;
+      attachedFileData = deepCopy(state.draft?.documentData || {});
+      restoredView = document.getElementById("view-" + state.currentView) ? state.currentView : "dashboard";
+      embeddedState = deepCopy(state);
+      embeddedStateApplied = true;
+    }
+    function persistAppState() {
+      const status = document.getElementById("save-state");
+      try {
+        const state = getAppState();
+        localStorage.setItem("sam-smart-state:" + workspaceId, JSON.stringify(state));
+        if (status) status.textContent = "حُفظ محلياً " + new Date().toLocaleTimeString("ar-EG");
+        return true;
+      } catch (error) {
+        if (status) status.textContent = "تعذر الحفظ المحلي";
+        return false;
+      }
+    }
+    function applyPortableState() {
+      const embedded = document.getElementById("embedded-state");
+      try {
+        const raw = embedded?.textContent.trim();
+        if (raw) embeddedState = JSON.parse(raw);
+      } catch (error) {
+        showToast("تعذر قراءة البيانات المضمّنة في ملف HTML؛ سنحاول فتح آخر نسخة محلية.");
+      }
+      const id = embeddedState?.workspaceId || "sam-smart-local";
+      let localState = null;
+      try {
+        const saved = localStorage.getItem("sam-smart-state:" + id);
+        if (saved) localState = JSON.parse(saved);
+      } catch (error) {
+        showToast("تعذرت قراءة نسخة الحفظ المحلي؛ ستُستخدم البيانات المضمّنة أو الافتراضية.");
+      }
+      const selected = localState && (!embeddedState || new Date(localState.savedAt) > new Date(embeddedState.savedAt)) ? localState : embeddedState;
+      if (selected) {
+        try { hydrateState(selected); }
+        catch (error) { showToast("لم تُستعد النسخة بالكامل: " + error.message); }
+      }
+    }
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function saveCompleteHtml() {
+      try {
+        const state = getAppState();
+        state.workspaceId = makeWorkspaceId();
+        const copy = document.documentElement.cloneNode(true);
+        copy.querySelector("#embedded-state").textContent = JSON.stringify(state).replace(/</g, "\\u003c");
+        downloadBlob(new Blob(["<!doctype html>\n", copy.outerHTML], { type: "text/html;charset=utf-8" }), "SAM-SMART-backup-" + new Date().toISOString().slice(0, 10) + ".html");
+        showToast("تم تنزيل نسخة HTML تتضمن المعايير والقيود والأقسام والسجل والمسودة.");
+      } catch (error) {
+        showToast("تعذر إنشاء نسخة HTML. صدّر نسخة JSON احتياطية لحفظ البيانات.");
+      }
+    }
+    function exportJsonBackup() {
+      try {
+        downloadBlob(new Blob([JSON.stringify(getAppState(), null, 2)], { type: "application/json;charset=utf-8" }), "SAM-SMART-backup-" + new Date().toISOString().slice(0, 10) + ".json");
+        showToast("تم تنزيل النسخة الاحتياطية JSON.");
+      } catch (error) {
+        showToast("تعذر إنشاء نسخة JSON احتياطية.");
+      }
+    }
+    async function restoreJsonBackup(file) {
+      if (!file) return;
+      if (file.size > 25 * 1024 * 1024) {
+        showToast("حجم النسخة أكبر من الحد المسموح (25 ميجابايت).");
+        return;
+      }
+      try {
+        const state = JSON.parse(await file.text());
+        validateAppState(state);
+        if (!await askValues("استعادة نسخة احتياطية", "سيستبدل الاستيراد بيانات العمل الحالية بالنسخة المختارة.", [], "استعادة البيانات")) return;
+        hydrateState(state);
+        refreshPolicyFilter();
+        refreshEntryPolicyOptions();
+        fillEntryOptions();
+        renderAll();
+        renderAudit();
+        activeView = "dashboard";
+        if (draftRestore) openEntry(draftRestore);
+        else if (restoredView === "entry") openEntry(null);
+        navigate(restoredView);
+        persistAppState();
+        showToast("تمت استعادة بيانات النسخة الاحتياطية.");
+      } catch (error) {
+        showToast("فشلت استعادة النسخة: " + (error instanceof SyntaxError ? "ملف JSON غير صالح." : error.message));
+      }
+    }
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+    function navigate(view) {
+      if (activeView === "entry" && view !== "entry" && document.getElementById("entry-policy").value) {
+        draftRestore = {
+          ...currentEntry(),
+          contractPrice: document.getElementById("entry-contract-price").value,
+          discount: document.getElementById("entry-discount").value,
+          nature: document.getElementById("entry-nature").value
+        };
+      }
+      activeView = view;
+      document.querySelectorAll(".section-view").forEach(section => section.classList.toggle("active", section.id === "view-" + view));
+      document.querySelectorAll(".nav button[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === view));
+      const section = document.getElementById("view-" + view);
+      document.getElementById("breadcrumb").textContent = section.dataset.title;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      persistAppState();
+    }
+    function renderTransactions() {
+      transactions.forEach(analyzeTransaction);
+      const query = (document.getElementById("transaction-search")?.value || "").trim().toLowerCase();
+      const filter = document.getElementById("transaction-filter")?.value || "all";
+      const filtered = transactions.filter(item => {
+        const matches = [item.id, item.title, item.department, item.status].join(" ").toLowerCase().includes(query);
+        return matches && (filter === "all" || item.status === filter);
+      });
+      filtered.forEach(analyzeTransaction);
+      const html = filtered.map(item => '<tr><td class="code">' + escapeHtml(item.id) + '</td><td>' + escapeHtml(item.title) + '</td><td>' + escapeHtml(item.department) + '</td><td>' + escapeHtml(item.date) + '</td><td>' + money(item.amount, item.currency) + '</td><td>' + complianceMarkup(item.compliance) + '</td><td>' + statusMarkup(item.status) + '</td><td><span class="inline-actions"><button class="row-action" data-action="edit-transaction" data-id="' + escapeHtml(item.id) + '">فتح</button><button class="row-action" data-action="delete-transaction" data-id="' + escapeHtml(item.id) + '">حذف</button></span></td></tr>').join("");
+      document.getElementById("transaction-rows").innerHTML = html || '<tr><td colspan="8" class="empty-state">لا توجد معاملات مطابقة.</td></tr>';
+      document.getElementById("transaction-count").textContent = "عرض " + filtered.length + " من " + transactions.length + " معاملات تجريبية";
+    }
+    function renderDashboardRows() {
+      transactions.forEach(analyzeTransaction);
+      document.getElementById("dashboard-rows").innerHTML = transactions.slice(0, 5).map(item => '<tr><td class="code">' + escapeHtml(item.id) + '</td><td>' + escapeHtml(item.title) + '</td><td>' + escapeHtml(item.department) + '</td><td>' + escapeHtml(item.date) + '</td><td>' + money(item.amount, item.currency) + '</td><td>' + complianceMarkup(item.compliance) + '</td><td>' + statusMarkup(item.status) + '</td></tr>').join("");
+    }
+    function renderPolicies() {
+      const typeFilter = document.getElementById("policy-filter")?.value || "all";
+      const filtered = policies.filter(policy => typeFilter === "all" || policy.type === typeFilter);
+      document.getElementById("policy-rows").innerHTML = filtered.map((policy) => {
+        const index = policies.indexOf(policy);
+        return '<tr><td>' + escapeHtml(policy.type) + '<small style="display:block;color:#87949c;margin-top:3px">' + escapeHtml(policy.code) + '</small></td><td>' + escapeHtml(policy.document) + '</td><td><select class="inline-select priority-select ' + (priorityClasses[policy.priority] || "") + '" data-index="' + index + '">' +
+          ["إلزامي", "مهم", "اختياري", "مستثنى"].map(priority => '<option ' + (policy.priority === priority ? "selected" : "") + '>' + priority + '</option>').join("") +
+          '</select></td><td>' + policy.weight + ' ' + (policy.weight === 1 ? 'نقطة' : 'نقاط') + '</td><td>' + escapeHtml(policy.description) + '</td><td><button class="row-action" data-action="edit-policy" data-index="' + index + '">تعديل</button> <button class="row-action" data-action="delete-policy" data-index="' + index + '">حذف</button></td></tr>';
+      }).join("");
+      document.querySelectorAll(".priority-select").forEach(select => select.addEventListener("change", () => {
+        const policy = policies[Number(select.dataset.index)];
+        policy.priority = select.value;
+        policy.weight = priorityWeights[select.value];
+        const process = getProcess(policy.code);
+        const document = process && process.documents.find(item => item.id === policy.docId);
+        if (document) document.priority = policy.priority;
+        const conditional = process && process.rules.find(item => item.doc[0] === policy.docId);
+        if (conditional) conditional.doc[2] = policy.priority;
+        select.closest("tr").cells[3].textContent = policy.weight + (policy.weight === 1 ? " نقطة" : " نقاط");
+        select.className = "inline-select priority-select " + (priorityClasses[policy.priority] || "");
+        recordAudit("تعديل أولوية مستند", policy.document + " ← " + policy.priority, policy.code);
+        renderEntry();
+      }));
+      const selectedProcess = getProcess(typeFilter === "all" ? processPolicies[0].code : processPolicies.find(process => process.title === typeFilter)?.code);
+      document.getElementById("policy-account-summary").innerHTML = selectedProcess ? '<div class="account-side"><strong>المدين · ' + escapeHtml(selectedProcess.title) + '</strong>' + selectedProcess.debit.map(account => '<span>' + escapeHtml(account) + '</span>').join("") + '</div><div class="account-side"><strong>الدائن / السند</strong>' + selectedProcess.credit.map(account => '<span>' + escapeHtml(account) + '</span>').join("") + '<span>السند: ' + escapeHtml(selectedProcess.voucher) + '</span></div>' : "";
+    }
+    let entryDocuments = new Set();
+    let entryExemptions = [];
+    let attachedFileData = {};
+    function refreshEntryPolicyOptions(preferredCode) {
+      const select = document.getElementById("entry-policy");
+      const selected = preferredCode || select.value;
+      select.innerHTML = processPolicies.map(process => '<option value="' + escapeHtml(process.code) + '">' + escapeHtml(process.title) + ' · ' + escapeHtml(process.code) + '</option>').join("");
+      if (getProcess(selected)) select.value = selected;
+      else if (processPolicies.length) select.value = processPolicies[0].code;
+    }
+    function fillEntryOptions() {
+      refreshEntryPolicyOptions();
+      document.getElementById("entry-department").innerHTML = departments.map(department => '<option>' + escapeHtml(department.name) + '</option>').join("");
+    }
+    function currentEntry() {
+      return {
+        id: currentTransactionId || "",
+        policyCode: document.getElementById("entry-policy").value,
+        amount: Number(document.getElementById("entry-amount").value) || 0,
+        currency: document.getElementById("entry-currency").value,
+        date: document.getElementById("entry-date").value,
+        department: document.getElementById("entry-department").value,
+        title: document.getElementById("entry-description").value.trim(),
+        documents: [...entryDocuments],
+        documentFiles: { ...attachedFiles },
+        documentData: JSON.parse(JSON.stringify(attachedFileData)),
+        exemptions: entryExemptions.map(item => ({ ...item }))
+      };
+    }
+    function renderEntry() {
+      const transaction = currentEntry();
+      const process = getProcess(transaction.policyCode);
+      if (!process) return;
+      const result = analyzeTransaction(transaction);
+      document.getElementById("entry-debit").innerHTML = process.debit.map(account => '<span>' + escapeHtml(account) + '</span>').join("");
+      document.getElementById("entry-credit").innerHTML = process.credit.map(account => '<span>' + escapeHtml(account) + '</span>').join("");
+      document.getElementById("entry-voucher").textContent = process.voucher;
+      document.getElementById("entry-documents").innerHTML = result.requirements.map(document => {
+        const files = (attachedFiles[document.id] || []);
+        const present = entryDocuments.has(document.id);
+        const exemption = entryExemptions.find(item => item.docId === document.id);
+        const state = document.priority === "مستثنى" ? "مستثنى بالسياسة" : present ? "مستوفى" : exemption?.status === "approved" ? "مستثنى بموافقة" : exemption?.status === "pending" ? "طلب معلق" : "مفقود";
+        const stateClassName = present || document.priority === "مستثنى" || exemption?.status === "approved" ? "uploaded" : "missing";
+        const approval = exemption?.status === "pending" ? '<button class="mini-button approve" data-action="approve-exception" data-doc="' + escapeHtml(document.id) + '">اعتماد المدير</button>' : "";
+        return '<div class="doc-item"><div><strong>' + escapeHtml(document.name) + ' <span class="priority ' + (priorityClasses[document.priority] || "") + '">· ' + escapeHtml(document.priority) + (document.conditional ? " · مشروط" : "") + '</span></strong><small>' + escapeHtml(document.description) + (files.length ? " · الملفات: " + files.map(escapeHtml).join("، ") : "") + '</small></div><div class="doc-controls"><span class="doc-state ' + stateClassName + '">' + state + '</span>' +
+          (!present && exemption?.status !== "approved" ? '<button class="mini-button" data-action="request-exception" data-doc="' + escapeHtml(document.id) + '">طلب استثناء</button>' : "") + approval +
+          (present ? '<button class="mini-button" data-action="remove-document" data-doc="' + escapeHtml(document.id) + '">إزالة</button>' : "") + '</div></div>';
+      }).join("");
+      const docSelect = document.getElementById("entry-document-select");
+      const previousDoc = docSelect.value;
+      docSelect.innerHTML = result.requirements.map(document => '<option value="' + escapeHtml(document.id) + '">' + escapeHtml(document.name) + '</option>').join("");
+      if (result.requirements.some(document => document.id === previousDoc)) docSelect.value = previousDoc;
+      document.getElementById("entry-score").textContent = result.score + "%";
+      const statusText = result.score === 100
+        ? (entryExemptions.some(item => item.status === "approved") ? "مكتمل بعد اعتماد استثناء بشري — راجع المبررات." : "مكتمل مستندياً — بانتظار الموافقات المؤسسية المعتادة.")
+        : result.missingMandatory.length ? "ناقص (مستندات إلزامية): " + result.missingMandatory.map(item => item.name).join("، ")
+          : "ناقص (مستندات مهمة أو اختيارية): " + result.missing.map(item => item.name).join("، ");
+      document.getElementById("entry-status").textContent = statusText;
+      const risk = document.getElementById("entry-risk");
+      risk.className = "risk-banner " + (result.risk === "عالٍ" ? "risk-high" : result.risk === "متوسط" ? "risk-medium" : "risk-low");
+      risk.textContent = "مستوى المخاطر المستندي: " + result.risk;
+      document.getElementById("entry-summary").innerHTML = '<div class="score-row"><span>النقاط المحققة / الممكنة</span><strong>' + result.earned + ' / ' + result.total + '</strong></div><div class="score-row"><span>المستندات المفقودة</span><strong>' + result.missing.length + '</strong></div><div class="score-row"><span>المفقود الإلزامي</span><strong>' + result.missingMandatory.length + '</strong></div><div class="score-row"><span>استثناءات معتمدة</span><strong>' + entryExemptions.filter(item => item.status === "approved").length + '</strong></div>';
+      document.getElementById("entry-recommendation").textContent = result.score === 100
+        ? "التوصية: أرسل القيد للمراجعة البشرية. هذا النموذج لا يرحّل القيود إلى نظام مالي."
+        : result.missingMandatory.length
+          ? "التوصية: ارفع المستندات الإلزامية المفقودة أو قدّم طلب استثناء مسبباً لاعتماده من المدير المالي. لا يمكن طلب الترحيل قبل اكتمال التقييم."
+          : "التوصية: استكمل المستندات المهمة أو الاختيارية لرفع الامتثال إلى 100% قبل طلب الترحيل.";
+      const alerts = [];
+      if (transaction.policyCode === "ASSET_PURCHASE_GENERAL" && transaction.currency === "EGP" && transaction.amount > 100000) alerts.push("قاعدة شرطية: تجاوزت قيمة الأصل 100,000 ج.م؛ أُضيف عقد الشراء المعتمد كمتطلب مهم.");
+      if (transaction.currency === "USD" && transaction.amount > 250000 && ["ASSET_PURCHASE_GENERAL", "VENDOR_PAYMENT", "OPERATIONAL_PURCHASE", "SUPPLIER_ADVANCE"].includes(transaction.policyCode)) alerts.push("قاعدة شرطية: تجاوزت القيمة 250,000 دولار؛ أُضيفت موافقة رئيس المشتريات ونموذج المصدر الوحيد. هذه عتبة تجريبية.");
+      if (transaction.title && /رخصة|برنامج|برمجية/i.test(transaction.title)) alerts.push("اقتراح كلمات توضيحي: قد تكون المعاملة أصلاً غير ملموس؛ أكّد التصنيف يدوياً قبل اعتماد الحسابات.");
+      document.getElementById("conditional-alerts").innerHTML = alerts.map(message => '<div class="notice" style="margin:12px 0 0">' + escapeHtml(message) + '</div>').join("");
+      const contractPrice = Number(document.getElementById("entry-contract-price").value);
+      document.getElementById("price-variance").textContent = contractPrice > 0 ? (((transaction.amount - contractPrice) / contractPrice) * 100).toFixed(1) + "% عن سعر العقد" : "أدخل سعر العقد";
+      const discount = Number(document.getElementById("entry-discount").value) || 0;
+      document.getElementById("early-savings").textContent = transaction.amount && discount > 0 ? money(transaction.amount * discount / 100, transaction.currency) + " محتمل" : "لا توجد مدخلات كافية";
+      const exceptions = entryExemptions.filter(item => item.status === "pending");
+      document.getElementById("exception-queue").innerHTML = exceptions.length ? exceptions.map(item => {
+        const doc = result.requirements.find(requirement => requirement.id === item.docId);
+        return '<div class="setting-row"><div><strong>' + escapeHtml(doc?.name || item.docId) + '</strong><small>السبب: ' + escapeHtml(item.reason) + ' · بانتظار المدير المالي</small></div><button class="mini-button approve" data-action="approve-exception" data-doc="' + escapeHtml(item.docId) + '">مراجعة / اعتماد</button></div>';
+      }).join("") : '<div class="empty-state">لا توجد طلبات استثناء معلقة.</div>';
+      document.getElementById("post-transaction").disabled = result.score !== 100;
+      document.getElementById("post-transaction").title = result.score !== 100 ? "استكمل المستندات أو اعتمد استثناءً مسبباً أولاً" : "طلب مراجعة بشرية قبل الترحيل";
+    }
+    function openEntry(transaction) {
+      currentTransactionId = transaction?.id || null;
+      entryDocuments = new Set(transaction?.documents || []);
+      attachedFiles = { ...(transaction?.documentFiles || {}) };
+      attachedFileData = JSON.parse(JSON.stringify(transaction?.documentData || {}));
+      entryExemptions = (transaction?.exemptions || []).map(item => ({ ...item }));
+      document.getElementById("entry-policy").value = transaction?.policyCode || "ASSET_PURCHASE_GENERAL";
+      document.getElementById("entry-amount").value = transaction?.amount ?? 150000;
+      document.getElementById("entry-currency").value = transaction?.currency || "EGP";
+      document.getElementById("entry-date").value = transaction?.date || new Date().toISOString().slice(0, 10);
+      document.getElementById("entry-department").value = transaction?.department || departments[0]?.name || "";
+      document.getElementById("entry-description").value = transaction?.title || "";
+      document.getElementById("entry-contract-price").value = transaction?.contractPrice || "";
+      document.getElementById("entry-discount").value = transaction?.discount ?? 2;
+      document.getElementById("entry-nature").value = transaction?.nature || "unknown";
+      draftRestore = transaction ? deepCopy(transaction) : null;
+      navigate("entry");
+      renderEntry();
+    }
+    function saveEntry() {
+      const item = currentEntry();
+      if (!item.policyCode || !item.amount || item.amount <= 0 || !item.date || !getProcess(item.policyCode)) {
+        showToast("أدخل نوع العملية والمبلغ والتاريخ أولاً.");
+        return;
+      }
+      const process = getProcess(item.policyCode);
+      item.title = item.title || process.title;
+      const analysis = analyzeTransaction(item);
+      if (currentTransactionId) {
+        const index = transactions.findIndex(transaction => transaction.id === currentTransactionId);
+        if (index >= 0) transactions[index] = { ...transactions[index], ...item };
+      } else {
+        item.id = "JE-2026-" + Date.now().toString().slice(-6);
+        currentTransactionId = item.id;
+        transactions.unshift(item);
+      }
+      const saved = transactions.find(transaction => transaction.id === currentTransactionId);
+      Object.assign(saved, analyzeTransaction(saved));
+      recordAudit("حفظ / تحديث مسودة", saved.id + " · امتثال " + analysis.score + "% · المفقود: " + (saved.missing || "لا يوجد"), process.code);
+      persistTransactions();
+      renderAll();
+      showToast("حُفظت المسودة محلياً. نسبة الامتثال: " + analysis.score + "%.");
+    }
+    async function requestException(docId) {
+      if (entryExemptions.some(item => item.docId === docId && item.status !== "rejected")) {
+        showToast("يوجد طلب استثناء لهذا المستند بالفعل.");
+        return;
+      }
+      const reason = await askValue("سبب طلب الاستثناء", "يُحفظ السبب في سجل المراجعة المحلي.", "", true);
+      if (!reason || !reason.trim()) {
+        showToast("لم يُنشأ الطلب؛ يجب إدخال سبب للاستثناء.");
+        return;
+      }
+      entryExemptions.push({ docId, reason: reason.trim(), status: "pending", requestedBy: "المحاسب (تجريبي)", requestedAt: new Date().toISOString() });
+      recordAudit("طلب استثناء", "مستند " + docId + " · السبب: " + reason.trim(), document.getElementById("entry-policy").value);
+      saveEntry();
+    }
+    async function approveException(docId) {
+      const exception = entryExemptions.find(item => item.docId === docId && item.status === "pending");
+      if (!exception) return;
+      const confirmation = await askValues("اعتماد استثناء", "راجع السبب: " + exception.reason + " · هذا اعتماد توضيحي باسم المدير المالي وليس صلاحية موثقة.", [], "اعتماد الاستثناء");
+      if (!confirmation) return;
+      exception.status = "approved";
+      exception.approvedBy = "المدير المالي (محاكاة)";
+      exception.approvedAt = new Date().toISOString();
+      recordAudit("اعتماد استثناء بشري", "مستند " + docId + " · السبب: " + exception.reason, document.getElementById("entry-policy").value);
+      saveEntry();
+    }
+    function renderAudit() {
+      const root = document.getElementById("audit-entries");
+      if (!root) return;
+      document.getElementById("audit-count").textContent = auditLog.length + " إجراء محلي";
+      root.innerHTML = auditLog.length ? auditLog.map(entry => '<div class="audit-entry"><time>' + escapeHtml(new Date(entry.at).toLocaleString("ar-EG")) + '</time><div><strong>' + escapeHtml(entry.action) + '</strong><small>' + escapeHtml(entry.details) + ' · المعيار: ' + escapeHtml(entry.policy) + '</small></div><span>' + escapeHtml(entry.actor) + '</span></div>').join("") : '<div class="empty-state">لا توجد إجراءات بعد؛ سيظهر هنا سجل حفظ القيد وطلب الاستثناء واعتماده وتعديل المعايير.</div>';
+    }
+    function renderAll() {
+      renderDashboardRows();
+      renderTransactions();
+      renderPolicies();
+      renderDepartments();
+      renderReports();
+      renderEntry();
+    }
+
+    function renderDepartments() {
+      const editable = (value, departmentIndex, field, numeric) =>
+        '<td class="summary-editable" contenteditable="true" spellcheck="false" role="textbox" aria-label="' + escapeHtml(field) + ' لـ ' + escapeHtml(departments[departmentIndex].name) + '" data-dept-index="' + departmentIndex + '" data-dept-field="' + field + '" data-numeric="' + !!numeric + '">' + escapeHtml(value) + '</td>';
+      document.getElementById("department-rows").innerHTML = departments.map((dept, index) => '<tr><td><strong class="summary-editable" contenteditable="true" spellcheck="false" role="textbox" data-dept-index="' + index + '" data-dept-field="name">' + escapeHtml(dept.name) + '</strong></td>' + editable(dept.manager, index, "manager", false) + editable(dept.count, index, "count", true) + editable(dept.complete, index, "complete", true) + '<td>' + dept.pending + '</td><td>' + complianceMarkup(dept.score) + '</td><td><button class="row-action" data-action="delete-department" data-index="' + index + '">حذف</button></td></tr>').join("") || '<tr><td colspan="7" class="empty-state">لا توجد أقسام. أضف قسماً لبدء ملخص جديد.</td></tr>';
+      const totals = departments.reduce((sum, dept) => ({
+        count: sum.count + dept.count, complete: sum.complete + dept.complete, pending: sum.pending + dept.pending
+      }), { count: 0, complete: 0, pending: 0 });
+      const score = totals.count ? Math.round(totals.complete / totals.count * 100) : 0;
+      document.getElementById("department-totals").innerHTML = departments.length ? '<tr class="summary-total"><td colspan="2">الإجمالي العام</td><td>' + totals.count + '</td><td>' + totals.complete + '</td><td>' + totals.pending + '</td><td>' + score + '%</td><td>—</td></tr>' : "";
+      document.getElementById("department-metrics").innerHTML = departments.slice(0, 4).map(dept => '<article class="metric"><div class="metric-top"><span>' + escapeHtml(dept.name) + '</span><span class="metric-icon">▥</span></div><div class="metric-value">' + dept.score + '%</div><div class="metric-note">' + dept.count + ' معاملة · ' + dept.pending + ' تحتاج متابعة</div></article>').join("") || '<div class="empty-state">أضف قسمًا لعرض مؤشرات الملخص.</div>';
+      document.getElementById("metric-total").textContent = totals.count.toLocaleString("ar-EG");
+      document.getElementById("metric-complete").textContent = totals.complete.toLocaleString("ar-EG");
+      document.getElementById("metric-pending").textContent = totals.pending.toLocaleString("ar-EG");
+      const overallScore = document.querySelector("#view-dashboard .score-center strong");
+      if (overallScore) overallScore.textContent = score + "%";
+      const overallRing = document.querySelector("#view-dashboard .score-ring");
+      if (overallRing) overallRing.style.background = "conic-gradient(var(--teal) 0 " + score + "%, #efede6 " + score + "% 100%)";
+      const overallStats = document.querySelectorAll("#view-dashboard .score-breakdown strong");
+      if (overallStats.length >= 2) { overallStats[0].textContent = totals.complete.toLocaleString("ar-EG"); overallStats[1].textContent = totals.pending.toLocaleString("ar-EG"); }
+    }
+    function renderReports() {
+      transactions.forEach(analyzeTransaction);
+      const rows = transactions.filter(item => item.status !== "مكتمل").sort((a, b) => a.compliance - b.compliance);
+      document.getElementById("report-rows").innerHTML = rows.map(item => '<tr><td class="code">' + escapeHtml(item.id) + '</td><td>' + escapeHtml(item.title) + '</td><td>' + escapeHtml(item.department) + '</td><td>' + money(item.amount, item.currency) + '</td><td>' + complianceMarkup(item.compliance) + '</td><td>' + escapeHtml(item.missing) + '</td><td>' + escapeHtml(item.risk) + '</td><td>' + statusMarkup(item.status) + '</td></tr>').join("");
+    }
+    function setDate() {
+      document.getElementById("today").textContent = new Intl.DateTimeFormat("ar-EG", { weekday: "long", year: "numeric", month: "long", day: "numeric" }).format(new Date());
+    }
+    function exportRows() {
+      if (activeView === "policies") {
+        return { name: "السياسات والمستندات", rows: policies.map(({code, type, document, priority, weight, description}) => ({ "رمز المعيار": code, "نوع العملية": type, "المستند": document, "الأولوية": priority, "الوزن": weight, "الوصف": description })) };
+      }
+      if (activeView === "departments") {
+        return { name: "الأقسام", rows: departments.map(({name, manager, count, complete, pending, score}) => ({ "القسم": name, "المسؤول": manager, "المعاملات": count, "مكتملة": complete, "بانتظار مستندات": pending, "معدل الامتثال": score + "%" })) };
+      }
+      if (activeView === "reports") {
+        return { name: "تقارير الامتثال", rows: transactions.filter(item => item.status !== "مكتمل").map(item => ({ "رقم القيد": item.id, "العملية": item.title, "القسم": item.department, "التاريخ": item.date, "المبلغ": item.amount, "الامتثال": item.compliance + "%", "النواقص": item.missing, "المخاطر": item.risk, "الحالة": item.status })) };
+      }
+      if (activeView === "admin") {
+        return { name: "إعدادات المدير", rows: [{ "المستخدم": "حسام السيد", "الصلاحية": "مدير النظام", "نوع البيانات": "تجريبية محلية" }] };
+      }
+      if (activeView === "audit") {
+        return { name: "سجل الإجراءات", rows: auditLog.map(entry => ({ "التاريخ": entry.at, "المنفذ": entry.actor, "الإجراء": entry.action, "التفاصيل": entry.details, "رمز المعيار": entry.policy })) };
+      }
+      if (activeView === "entry") {
+        const transaction = currentEntry();
+        const result = analyzeTransaction(transaction);
+        return { name: "فحص قيد تجريبي", rows: result.requirements.map(document => ({
+          "رقم القيد": currentTransactionId || "مسودة جديدة", "نوع العملية": getProcess(transaction.policyCode)?.title || "",
+          "المبلغ": transaction.amount, "العملة": transaction.currency, "المستند": document.name, "الأولوية": document.priority,
+          "الحالة": transaction.documents.includes(document.id) ? "مستوفى" :
+            transaction.exemptions.some(item => item.docId === document.id && item.status === "approved") ? "مستثنى بموافقة" : "مفقود",
+          "درجة امتثال القيد": result.score + "%", "المخاطر المستندية": result.risk
+        })) };
+      }
+      return { name: activeView === "dashboard" ? "لوحة التحكم" : "القيود والمعاملات", rows: transactions.map(item => ({ "رقم القيد": item.id, "العملية": item.title, "القسم": item.department, "التاريخ": item.date, "المبلغ": item.amount, "الامتثال": item.compliance + "%", "الحالة": item.status, "النواقص": item.missing })) };
+    }
+    function exportExcel() {
+      const data = exportRows();
+      if (window.XLSX) {
+        const sheet = XLSX.utils.json_to_sheet(data.rows);
+        const book = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(book, sheet, data.name.slice(0, 31));
+        XLSX.writeFile(book, data.name + ".xlsx");
+        showToast("تم تنزيل ملف Excel للقسم الحالي.");
+        return;
+      }
+      const headers = Object.keys(data.rows[0] || {});
+      const csv = "\uFEFF" + [headers, ...data.rows.map(row => headers.map(header => row[header]))].map(row => row.map(value => {
+        let cell = String(value ?? "");
+        if (typeof value === "string" && /^[=+\-@]/.test(cell)) cell = "'" + cell;
+        return '"' + cell.replace(/"/g, '""') + '"';
+      }).join(",")).join("\r\n");
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = data.name + ".csv";
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast("تعذر تحميل مكتبة XLSX؛ تم تنزيل CSV المتوافق مع Excel.");
+    }
+    function exportPdf() {
+      showToast("اختر «حفظ كملف PDF» من نافذة الطباعة.");
+      setTimeout(() => window.print(), 180);
+    }
+    function addSectionMenus() {
+      document.querySelectorAll(".section-view").forEach(section => {
+        const actions = section.querySelector(".page-heading .heading-actions");
+        if (!actions || actions.querySelector("[data-section-menu-toggle]")) return;
+        const button = document.createElement("button");
+        button.className = "button";
+        button.type = "button";
+        button.dataset.sectionMenuToggle = "true";
+        button.textContent = "☰ القائمة";
+        button.addEventListener("click", event => {
+          event.stopPropagation();
+          const menu = document.getElementById("section-menu");
+          if (menu.classList.contains("open")) { menu.classList.remove("open"); return; }
+          menu.classList.add("open");
+          const rect = button.getBoundingClientRect();
+          menu.style.top = Math.min(rect.bottom + 6, window.innerHeight - 340) + "px";
+          menu.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - 230)) + "px";
+        });
+        actions.append(button);
+      });
+    }
+    function exportCurrentWord() {
+      const data = exportRows();
+      const columns = Object.keys(data.rows[0] || {});
+      const rows = data.rows.map(row => "<tr>" + columns.map(column => "<td>" + escapeHtml(row[column] ?? "") + "</td>").join("") + "</tr>").join("");
+      const headers = columns.map(column => "<th>" + escapeHtml(column) + "</th>").join("");
+      const html = '<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;direction:rtl}h1{color:#23262b}table{border-collapse:collapse;width:100%}th{background:#efeadc;color:#23262b}td,th{border:1px solid #bbc9ce;padding:7px;text-align:right}tr:nth-child(even){background:#f9f8f5}</style></head><body><h1>' + escapeHtml(data.name) + '</h1><p>تقرير تجريبي · ' + new Date().toLocaleString("ar-EG") + '</p><table><thead><tr>' + headers + '</tr></thead><tbody>' + rows + '</tbody></table></body></html>';
+      downloadBlob(new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" }), data.name + ".doc");
+      showToast("تم تصدير القسم بصيغة Word.");
+    }
+    async function exportCurrentPng(fullPage) {
+      if (typeof window.html2canvas !== "function") {
+        showToast("لقطة PNG تتطلب اتصالاً لتحميل مكتبة التصوير؛ استخدم الطباعة أو PDF بديلاً.");
+        return;
+      }
+      const menu = document.getElementById("section-menu");
+      menu.classList.remove("open");
+      const target = fullPage ? document.querySelector(".app") : document.querySelector(".section-view.active");
+      try {
+        const canvas = await window.html2canvas(target, { backgroundColor: "#f4f7f9", scale: 1, useCORS: true, logging: false, windowWidth: document.documentElement.scrollWidth });
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (!blob) throw new Error("تعذر إنشاء صورة PNG من الصفحة.");
+        downloadBlob(blob, (fullPage ? "SAM-SMART-full-page" : (target.dataset.title || "section")) + ".png");
+        showToast("تم إنشاء لقطة PNG.");
+      } catch (error) {
+        showToast("تعذر إنشاء PNG: " + error.message);
+      }
+    }
+    function runSectionAction(action) {
+      document.getElementById("section-menu").classList.remove("open");
+      if (action === "pdf") exportPdf();
+      else if (action === "print") window.print();
+      else if (action === "excel") exportExcel();
+      else if (action === "word") exportCurrentWord();
+      else if (action === "png") exportCurrentPng(false);
+      else if (action === "full-png") exportCurrentPng(true);
+      else if (action === "json") exportJsonBackup();
+      else if (action === "restore") document.getElementById("restore-file").click();
+    }
+    function savePolicies() {
+      if (persistAppState()) showToast("تم حفظ المعايير وتعديلات المستندات محلياً.");
+      else showToast("تعذر حفظ التغييرات محلياً في هذا المتصفح.");
+    }
+    function loadPolicies() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("miyaar-demo-policies") || "null");
+        if (Array.isArray(saved) && saved.length && saved.every(item => item && typeof item.code === "string" && Array.isArray(item.documents) && Array.isArray(item.rules))) {
+          processPolicies.splice(0, processPolicies.length, ...saved.filter(item =>
+            typeof item.title === "string" && Array.isArray(item.debit) && Array.isArray(item.credit) &&
+            item.documents.every(doc => typeof doc.id === "string" && typeof doc.name === "string" && priorityWeights[doc.priority] !== undefined) &&
+            item.rules.every(rule => rule && Array.isArray(rule.doc) && rule.doc.length >= 4 && priorityWeights[rule.doc[2]] !== undefined && Number.isFinite(rule.threshold))
+          ));
+          policies.splice(0, policies.length, ...processPolicies.flatMap(process => [...process.documents, ...process.rules.map(rule => ({
+            id: rule.doc[0], name: rule.doc[1], priority: rule.doc[2], description: rule.doc[3], conditional: true
+          }))].map(doc => ({
+            code: process.code, type: process.title, key: process.code.toLowerCase(), document: doc.name,
+            docId: doc.id, priority: doc.priority, conditional: !!doc.conditional,
+            weight: priorityWeights[doc.priority], description: doc.description
+          }))));
+        }
+      } catch (error) {
+        showToast("تعذر قراءة أولويات السياسات المحفوظة؛ عُرضت القيم الافتراضية.");
+      }
+    }
+    function addDemoTransaction() {
+      openEntry(null);
+    }
+    function loadLocalData() {
+      try {
+        const savedTransactions = JSON.parse(localStorage.getItem("miyaar-demo-transactions") || "null");
+        if (Array.isArray(savedTransactions) && savedTransactions.every(item => item && typeof item.id === "string" && typeof item.policyCode === "string" && Array.isArray(item.documents))) {
+          transactions.splice(0, transactions.length, ...savedTransactions);
+        }
+        const savedAudit = JSON.parse(localStorage.getItem("miyaar-demo-audit") || "[]");
+        if (Array.isArray(savedAudit)) auditLog = savedAudit.filter(item => item && typeof item.action === "string" && typeof item.at === "string").slice(0, 250);
+      } catch (error) {
+        showToast("تعذر استعادة بعض بيانات التجربة المحلية؛ استُخدمت البيانات الافتراضية.");
+      }
+    }
+    function syncPoliciesFromProcesses() {
+      policies.splice(0, policies.length, ...processPolicies.flatMap(process => [...process.documents, ...process.rules.map(rule => ({
+        id: rule.doc[0], name: rule.doc[1], priority: rule.doc[2], description: rule.doc[3], conditional: true
+      }))].map(doc => ({
+        code: process.code, type: process.title, key: process.code.toLowerCase(), document: doc.name,
+        docId: doc.id, priority: doc.priority, conditional: !!doc.conditional,
+        weight: priorityWeights[doc.priority], description: doc.description
+      }))));
+    }
+    async function loadDemoData() {
+      if (!await askValues("تحميل بيانات تجريبية", "سيستبدل هذا الإجراء بيانات العمل الحالية ببيانات العرض التجريبية.", [], "تحميل البيانات")) return;
+      transactions.splice(0, transactions.length, ...deepCopy(initialTransactions));
+      processPolicies.splice(0, processPolicies.length, ...deepCopy(initialPolicies));
+      syncPoliciesFromProcesses();
+      departments.splice(0, departments.length, ...deepCopy(initialDepartments));
+      auditLog = [];
+      attachedFileData = {};
+      attachedFiles = {};
+      entryDocuments = new Set(["invoice", "payment_receipt"]);
+      entryExemptions = [];
+      draftRestore = null;
+      currentTransactionId = null;
+      refreshPolicyFilter();
+      refreshEntryPolicyOptions();
+      fillEntryOptions();
+      renderAll();
+      renderAudit();
+      activeView = "dashboard";
+      persistAppState();
+      navigate("dashboard");
+      showToast("تم تحميل بيانات العرض التجريبية.");
+    }
+    async function clearWorkspaceData() {
+      if (!await askValues("تفريغ بيانات العمل", "سيُحذف سجل القيود والأقسام والملخص والإجراءات والمسودة. ستُعاد المعايير الافتراضية لتظل قادراً على بدء العمل.", [], "تفريغ البيانات")) return;
+      transactions.splice(0, transactions.length);
+      departments.splice(0, departments.length);
+      processPolicies.splice(0, processPolicies.length, ...deepCopy(initialPolicies));
+      syncPoliciesFromProcesses();
+      auditLog = [];
+      attachedFileData = {};
+      attachedFiles = {};
+      entryDocuments = new Set();
+      entryExemptions = [];
+      draftRestore = null;
+      currentTransactionId = null;
+      refreshPolicyFilter();
+      refreshEntryPolicyOptions();
+      fillEntryOptions();
+      renderAll();
+      renderAudit();
+      activeView = "dashboard";
+      persistAppState();
+      navigate("dashboard");
+      showToast("فُرّغت بيانات العمل؛ أُبقيت المعايير الافتراضية لبدء إدخال جديد.");
+    }
+    function handleDepartmentCellBlur(cell) {
+      const index = Number(cell.dataset.deptIndex);
+      const field = cell.dataset.deptField;
+      const department = departments[index];
+      if (!department || !["name", "manager", "count", "complete"].includes(field)) return;
+      const value = cell.textContent.trim();
+      if (!value) {
+        showToast("لا يمكن ترك خلية الملخص فارغة.");
+        renderDepartments();
+        return;
+      }
+      if (field === "name" && departments.some((item, itemIndex) => itemIndex !== index && item.name === value)) {
+        showToast("يوجد قسم بهذا الاسم بالفعل.");
+        renderDepartments();
+        return;
+      }
+      if (field === "count" || field === "complete") {
+        const normalized = value.replace(/[٠-٩۰-۹]/g, digit => "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹".indexOf(digit) < 10
+          ? String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+          : String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
+        const numeric = Number(normalized.replace(/[,\s٬]/g, ""));
+        if (!Number.isSafeInteger(numeric) || numeric < 0 || (field === "complete" && numeric > department.count) || (field === "count" && numeric < department.complete)) {
+          showToast("أدخل عدداً صحيحاً صالحاً؛ المكتمل لا يتجاوز الإجمالي.");
+          renderDepartments();
+          return;
+        }
+        department[field] = numeric;
+        department.pending = Math.max(0, department.count - department.complete);
+        department.score = department.count ? Math.round(department.complete / department.count * 100) : 0;
+      } else {
+        department[field] = value;
+        if (field === "name") {
+          transactions.forEach(transaction => { if (transaction.department === cell.dataset.previousName) transaction.department = value; });
+          if (draftRestore?.department === cell.dataset.previousName) draftRestore.department = value;
+          const entryDepartment = document.getElementById("entry-department");
+          const priorSelection = entryDepartment.value;
+          entryDepartment.innerHTML = departments.map(item => '<option>' + escapeHtml(item.name) + '</option>').join("");
+          if (priorSelection === cell.dataset.previousName) entryDepartment.value = value;
+        }
+      }
+      renderDepartments();
+      recordAudit("تعديل ملخص قسم", field + " · " + department[field], department.name);
+      const status = document.getElementById("department-save-state");
+      if (status) status.textContent = "حُفظ التعديل تلقائياً";
+    }
+    async function addDepartment() {
+      const values = await askValues("إضافة قسم", "أدخل اسم القسم والمسؤول عنه.", [
+        { label: "اسم القسم", required: true }, { label: "المسؤول", required: true }
+      ], "إضافة القسم");
+      if (!values) return;
+      if (departments.some(department => department.name === values[0].trim())) {
+        showToast("يوجد قسم بهذا الاسم بالفعل.");
+        return;
+      }
+      departments.push({ name: values[0].trim(), manager: values[1].trim(), count: 0, complete: 0, pending: 0, score: 0 });
+      document.getElementById("entry-department").innerHTML = departments.map(department => '<option>' + escapeHtml(department.name) + '</option>').join("");
+      renderDepartments();
+      recordAudit("إضافة قسم", values[0].trim(), "—");
+    }
+    async function deleteDepartment(index) {
+      const department = departments[index];
+      if (!department) return;
+      if (transactions.some(transaction => transaction.department === department.name)) {
+        showToast("لا يمكن حذف قسم مرتبط بمعاملات محفوظة.");
+        return;
+      }
+      if (!await askValues("حذف قسم", "حذف القسم «" + department.name + "» من الملخص؟", [], "حذف القسم")) return;
+      departments.splice(index, 1);
+      document.getElementById("entry-department").innerHTML = departments.map(item => '<option>' + escapeHtml(item.name) + '</option>').join("");
+      renderDepartments();
+      recordAudit("حذف قسم", department.name, "—");
+    }
+    function refreshPolicyFilter() {
+      const filter = document.getElementById("policy-filter");
+      const selected = filter.value;
+      filter.innerHTML = '<option value="all">جميع العمليات</option>' + processPolicies.map(process => '<option value="' + escapeHtml(process.title) + '">' + escapeHtml(process.title) + '</option>').join("");
+      if ([...filter.options].some(option => option.value === selected)) filter.value = selected;
+    }
+    async function addPolicy() {
+      const values = await askValues("إضافة معيار", "أدخل بيانات المعيار التجريبي الأولية؛ يمكن تعديل المستندات والأولويات بعد الإضافة.", [
+        { label: "اسم المعيار", required: true }, { label: "الحسابات المدينة (افصل بفاصلة)", value: "مصروف أو أصل", required: true },
+        { label: "الحسابات الدائنة (افصل بفاصلة)", value: "البنك أو الموردون", required: true }, { label: "السند المعياري", value: "قيد يومية", required: true }
+      ], "إضافة المعيار");
+      if (!values) return;
+      const [title, debit, credit, voucher] = values;
+      const code = "CUSTOM_" + Date.now().toString().slice(-8);
+      const process = makeProcess(code, title.trim(), debit.split(/[،,]/).map(item => item.trim()).filter(Boolean), credit.split(/[،,]/).map(item => item.trim()).filter(Boolean), voucher, [
+        ["doc_" + Date.now(), "المستند الأساسي", "إلزامي", "يحدده مالك السياسة قبل الاستخدام"]
+      ]);
+      processPolicies.push(process);
+      policies.push({ code, type: process.title, key: code.toLowerCase(), document: process.documents[0].name, docId: process.documents[0].id, priority: "إلزامي", weight: 3, description: process.documents[0].description });
+      refreshPolicyFilter();
+      refreshEntryPolicyOptions(code);
+      document.getElementById("policy-filter").value = process.title;
+      renderPolicies();
+      recordAudit("إضافة معيار", "أُضيف " + process.title, code);
+      savePolicies();
+    }
+    async function addPolicyDocument() {
+      const filter = document.getElementById("policy-filter").value;
+      const process = filter === "all" ? processPolicies[0] : processPolicies.find(item => item.title === filter);
+      if (!process) return;
+      const values = await askValues("إضافة مستند", "اختر أولوية المستند ووصفه.", [
+        { label: "اسم المستند", required: true },
+        { label: "الأولوية", options: ["إلزامي", "مهم", "اختياري"].map(value => ({ value, label: value })), value: "مهم" },
+        { label: "الوصف", value: "يحدده مالك السياسة" }
+      ], "إضافة المستند");
+      if (!values) return;
+      const [name, priority, description] = values;
+      if (!["إلزامي", "مهم", "اختياري"].includes(priority)) {
+        showToast("الأولوية غير معروفة؛ استخدم إلزامي أو مهم أو اختياري.");
+        return;
+      }
+      const id = "doc_" + Date.now();
+      process.documents.push({ id, name: name.trim(), priority, description });
+      policies.push({ code: process.code, type: process.title, key: process.code.toLowerCase(), document: name.trim(), docId: id, priority, weight: priorityWeights[priority], description });
+      renderPolicies();
+      renderEntry();
+      recordAudit("إضافة مستند للمعيار", name.trim(), process.code);
+      savePolicies();
+    }
+    async function editPolicy(index) {
+      const policy = policies[index];
+      if (!policy) return;
+      const process = getProcess(policy.code);
+      const values = await askValues("تعديل المستند", "حدّث الاسم والوصف.", [
+        { label: "اسم المستند", value: policy.document, required: true },
+        { label: "الوصف", value: policy.description }
+      ], "حفظ التعديل");
+      if (!values) return;
+      const [name, description] = values;
+      policy.document = name.trim();
+      policy.description = description || "";
+      policy.type = process.title;
+      const doc = process.documents.find(item => item.id === policy.docId);
+      if (doc) { doc.name = policy.document; doc.description = policy.description; }
+      const rule = process.rules.find(item => item.doc[0] === policy.docId);
+      if (rule) { rule.doc[1] = policy.document; rule.doc[3] = policy.description; }
+      renderPolicies();
+      renderEntry();
+      recordAudit("تعديل متطلب مستندي", policy.document, process.code);
+      savePolicies();
+    }
+    async function deletePolicy(index) {
+      const policy = policies[index];
+      if (!policy) return;
+      const process = getProcess(policy.code);
+      const docs = [...process.documents, ...process.rules.map(rule => ({ id: rule.doc[0], priority: rule.doc[2] }))];
+      if (docs.filter(doc => doc.priority === "إلزامي").length <= 1 && policy.priority === "إلزامي") {
+        showToast("لا يمكن حذف آخر مستند إلزامي في المعيار.");
+        return;
+      }
+      if (!await askValues("حذف متطلب", "حذف «" + policy.document + "» من المعيار المحدد؟", [], "حذف المتطلب")) return;
+      process.documents = process.documents.filter(doc => doc.id !== policy.docId);
+      process.rules = process.rules.filter(rule => rule.doc[0] !== policy.docId);
+      policies.splice(index, 1);
+      renderPolicies();
+      renderEntry();
+      recordAudit("حذف متطلب مستندي", policy.document, process.code);
+      savePolicies();
+    }
+    async function editPolicyAccounts() {
+      const type = document.getElementById("policy-filter").value;
+      const process = processPolicies.find(item => item.title === type) || processPolicies[0];
+      const values = await askValues("تعديل المعيار والحسابات", "حدّث الحسابات وأطراف القيد المقترحة والسند.", [
+        { label: "اسم المعيار", value: process.title, required: true },
+        { label: "الحسابات المدينة (افصل بفاصلة)", value: process.debit.join("، "), required: true },
+        { label: "الحسابات الدائنة (افصل بفاصلة)", value: process.credit.join("، "), required: true },
+        { label: "السند المعياري", value: process.voucher, required: true }
+      ], "حفظ المعيار");
+      if (!values) return;
+      const [title, debit, credit, voucher] = values;
+      process.debit = debit.split(/[،,]/).map(item => item.trim()).filter(Boolean);
+      process.credit = credit.split(/[،,]/).map(item => item.trim()).filter(Boolean);
+      process.voucher = voucher.trim();
+      process.title = title.trim();
+      policies.forEach(policy => { if (policy.code === process.code) policy.type = process.title; });
+      refreshPolicyFilter();
+      refreshEntryPolicyOptions(process.code);
+      document.getElementById("policy-filter").value = process.title;
+      renderPolicies();
+      renderEntry();
+      recordAudit("تعديل الحسابات والسند", process.title, process.code);
+      savePolicies();
+    }
+    async function deletePolicyType() {
+      const type = document.getElementById("policy-filter").value;
+      const index = processPolicies.findIndex(item => item.title === type);
+      if (index < 0) {
+        showToast("اختر معياراً محدداً لحذفه.");
+        return;
+      }
+      if (transactions.some(item => item.policyCode === processPolicies[index].code)) {
+        showToast("لا يمكن حذف معيار مرتبط بقيود مسجلة.");
+        return;
+      }
+      if (!await askValues("حذف معيار", "حذف المعيار «" + type + "» وجميع متطلباته؟", [], "حذف المعيار")) return;
+      const [removed] = processPolicies.splice(index, 1);
+      for (let row = policies.length - 1; row >= 0; row--) if (policies[row].code === removed.code) policies.splice(row, 1);
+      refreshPolicyFilter();
+      refreshEntryPolicyOptions();
+      renderPolicies();
+      recordAudit("حذف معيار", removed.title, removed.code);
+      savePolicies();
+    }
+    async function removeTransaction(id) {
+      const index = transactions.findIndex(item => item.id === id);
+      if (index < 0 || !await askValues("حذف معاملة", "حذف المسودة التجريبية " + id + "؟", [], "حذف المسودة")) return;
+      const [removed] = transactions.splice(index, 1);
+      persistTransactions();
+      recordAudit("حذف معاملة تجريبية", removed.title, removed.policyCode);
+      renderAll();
+    }
+    function requestPosting() {
+      const transaction = currentEntry();
+      const result = analyzeTransaction(transaction);
+      if (result.score !== 100) {
+        showToast("تم منع الطلب: الامتثال " + result.score + "% والمستندات غير مكتملة.");
+        return;
+      }
+      saveEntry();
+      recordAudit("طلب مراجعة بشرية قبل الترحيل", currentTransactionId + " · اكتملت المتطلبات المستندية؛ لم يحدث ترحيل فعلي.", transaction.policyCode);
+      showToast("أُرسل طلب مراجعة تجريبي. لم يُرحّل أي قيد إلى ERP.");
+    }
+    function bytesToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+      }
+      return btoa(binary);
+    }
+    async function attachFiles() {
+      const docId = document.getElementById("entry-document-select").value;
+      const input = document.getElementById("entry-file");
+      if (!docId || !input.files.length) {
+        showToast("اختر المتطلب والملف أولاً.");
+        return;
+      }
+      const files = [...input.files];
+      const savedBytes = transactions.filter(transaction => transaction.id !== currentTransactionId).reduce((sum, transaction) => sum + Object.values(transaction.documentData || {}).flat().reduce((total, file) => total + (file.size || 0), 0), 0);
+      const currentBytes = Object.values(attachedFileData).flat().reduce((total, file) => total + (file.size || 0), 0);
+      if (savedBytes + currentBytes + files.reduce((sum, file) => sum + file.size, 0) > 1024 * 1024) {
+        showToast("للحفاظ على الحفظ المحلي ونسخ HTML، الحد الإجمالي للمرفقات في هذه النسخة التجريبية 1 ميجابايت.");
+        return;
+      }
+      const fileNames = [];
+      try {
+        for (const file of files) {
+          const base64 = bytesToBase64(await file.arrayBuffer());
+          fileNames.push(file.name);
+          attachedFileData[docId] = [...(attachedFileData[docId] || []), {
+            name: file.name, type: file.type || "application/octet-stream", size: file.size,
+            data: "data:" + (file.type || "application/octet-stream") + ";base64," + base64
+          }];
+        }
+      } catch (error) {
+        showToast("تعذر قراءة الملفات المحددة: " + error.message);
+        return;
+      }
+      entryDocuments.add(docId);
+      attachedFiles[docId] = [...new Set([...(attachedFiles[docId] || []), ...fileNames])];
+      recordAudit("إرفاق مستند تجريبي", fileNames.join("، "), document.getElementById("entry-policy").value);
+      input.value = "";
+      renderEntry();
+    }
+    document.querySelectorAll(".nav button[data-view]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.view)));
+    document.querySelectorAll("[data-view-link]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.viewLink)));
+    document.querySelectorAll("[data-export]").forEach(button => button.addEventListener("click", () => button.dataset.export === "excel" ? exportExcel() : exportPdf()));
+    document.getElementById("save-full-html").addEventListener("click", saveCompleteHtml);
+    document.getElementById("backup-json").addEventListener("click", exportJsonBackup);
+    document.getElementById("restore-json").addEventListener("click", () => document.getElementById("restore-file").click());
+    document.getElementById("backup-dropdown").addEventListener("click", event => {
+      if (event.target.closest(".backup-menu button")) event.currentTarget.open = false;
+    });
+    document.addEventListener("click", event => {
+      const menu = document.getElementById("backup-dropdown");
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    document.getElementById("restore-file").addEventListener("change", async event => {
+      await restoreJsonBackup(event.target.files[0]);
+      event.target.value = "";
+    });
+    document.getElementById("load-demo-data").addEventListener("click", loadDemoData);
+    document.getElementById("clear-all-data").addEventListener("click", clearWorkspaceData);
+    document.getElementById("transaction-search").addEventListener("input", () => { renderTransactions(); persistAppState(); });
+    document.getElementById("transaction-filter").addEventListener("change", () => { renderTransactions(); persistAppState(); });
+    document.getElementById("policy-filter").addEventListener("change", () => { renderPolicies(); persistAppState(); });
+    document.getElementById("add-department").addEventListener("click", addDepartment);
+    document.getElementById("save-policies").addEventListener("click", savePolicies);
+    document.getElementById("add-policy").addEventListener("click", addPolicy);
+    document.getElementById("add-policy-document").addEventListener("click", addPolicyDocument);
+    document.getElementById("edit-policy-accounts").addEventListener("click", editPolicyAccounts);
+    document.getElementById("delete-policy-type").addEventListener("click", deletePolicyType);
+    document.getElementById("add-transaction").addEventListener("click", addDemoTransaction);
+    document.getElementById("entry-policy").addEventListener("change", async () => {
+      if (currentTransactionId && !await askValues("تغيير معيار القيد", "سيؤدي تغيير نوع العملية إلى مسح مستندات المسودة الحالية.", [], "تغيير المعيار")) {
+        document.getElementById("entry-policy").value = transactions.find(item => item.id === currentTransactionId)?.policyCode || processPolicies[0].code;
+        return;
+      }
+      entryDocuments = new Set();
+      attachedFiles = {};
+      attachedFileData = {};
+      entryExemptions = [];
+      renderEntry();
+      persistAppState();
+    });
+    document.getElementById("entry-department").addEventListener("change", () => { renderEntry(); persistAppState(); });
+    ["entry-amount", "entry-currency", "entry-date", "entry-description", "entry-contract-price", "entry-discount", "entry-nature"].forEach(id => {
+      const input = document.getElementById(id);
+      const updateDraft = () => {
+        renderEntry();
+        clearTimeout(draftSaveTimer);
+        draftSaveTimer = setTimeout(persistAppState, 250);
+      };
+      input.addEventListener("input", updateDraft);
+      input.addEventListener("change", updateDraft);
+    });
+    document.getElementById("attach-document").addEventListener("click", attachFiles);
+    document.getElementById("save-transaction").addEventListener("click", saveEntry);
+    document.getElementById("post-transaction").addEventListener("click", requestPosting);
+    document.getElementById("new-entry").addEventListener("click", () => openEntry(null));
+    document.getElementById("clear-audit").addEventListener("click", async () => {
+      if (!await askValues("مسح سجل الإجراءات", "سيتم حذف السجل المحلي المخزن في هذا المتصفح.", [], "مسح السجل")) return;
+      auditLog = [];
+      try { localStorage.removeItem("miyaar-demo-audit"); } catch (error) { showToast("تعذر مسح السجل المحلي."); }
+      renderAudit();
+      persistAppState();
+    });
+    document.querySelectorAll(".switch").forEach(button => button.addEventListener("click", () => {
+      button.classList.toggle("on");
+      persistAppState();
+      showToast("تم حفظ إعداد العرض في مساحة العمل المحلية.");
+    }));
+    document.addEventListener("focusin", event => {
+      const cell = event.target.closest(".summary-editable");
+      if (cell) cell.dataset.previousName = departments[Number(cell.dataset.deptIndex)]?.name || "";
+    });
+    document.addEventListener("focusout", event => {
+      const cell = event.target.closest(".summary-editable");
+      if (cell) handleDepartmentCellBlur(cell);
+    });
+    document.addEventListener("click", event => {
+      const sectionAction = event.target.closest("[data-section-action]");
+      if (sectionAction) {
+        runSectionAction(sectionAction.dataset.sectionAction);
+        return;
+      }
+      if (!event.target.closest("#section-menu")) document.getElementById("section-menu").classList.remove("open");
+    });
+    document.addEventListener("click", event => {
+      const button = event.target.closest("[data-action]");
+      if (!button) return;
+      const action = button.dataset.action;
+      if (action === "edit-transaction") {
+        const item = transactions.find(transaction => transaction.id === button.dataset.id);
+        if (item) openEntry(item);
+      } else if (action === "delete-transaction") {
+        removeTransaction(button.dataset.id);
+      } else if (action === "request-exception") {
+        requestException(button.dataset.doc);
+      } else if (action === "approve-exception") {
+        approveException(button.dataset.doc);
+      } else if (action === "remove-document") {
+        entryDocuments.delete(button.dataset.doc);
+        delete attachedFiles[button.dataset.doc];
+        delete attachedFileData[button.dataset.doc];
+        recordAudit("إزالة مستند من المسودة", button.dataset.doc, document.getElementById("entry-policy").value);
+        renderEntry();
+      } else if (action === "edit-policy") {
+        editPolicy(Number(button.dataset.index));
+      } else if (action === "delete-policy") {
+        deletePolicy(Number(button.dataset.index));
+      } else if (action === "delete-department") {
+        deleteDepartment(Number(button.dataset.index));
+      }
+    });
+    applyPortableState();
+    if (!embeddedStateApplied) {
+      loadPolicies();
+      loadLocalData();
+    }
+    refreshPolicyFilter();
+    fillEntryOptions();
+    if (embeddedStateApplied) {
+      document.getElementById("transaction-search").value = embeddedState?.transactionSearch || "";
+      document.getElementById("transaction-filter").value = embeddedState?.transactionFilter || "all";
+      if ([...document.getElementById("policy-filter").options].some(option => option.value === embeddedState?.policyFilter)) {
+        document.getElementById("policy-filter").value = embeddedState.policyFilter;
+      }
+      document.querySelectorAll(".switch").forEach((button, index) => button.classList.toggle("on", !!embeddedState?.settings?.[index]));
+    }
+    setDate();
+    addSectionMenus();
+    if (embeddedStateApplied && draftRestore) {
+      openEntry(draftRestore);
+      navigate(restoredView);
+    } else {
+      entryDocuments = new Set(["invoice", "payment_receipt"]);
+      attachedFiles = { invoice: ["فاتورة تجريبية.pdf"], payment_receipt: ["إيصال سداد تجريبي.pdf"] };
+      document.getElementById("entry-description").value = "شراء أصل ثابت - سيارة (بيانات تجريبية)";
+      navigate(embeddedStateApplied ? restoredView : "dashboard");
+    }
+    renderAll();
+    renderAudit();
+    persistAppState();
+  </script>
+</body>
+</html>
