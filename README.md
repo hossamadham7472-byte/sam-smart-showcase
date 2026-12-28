@@ -52,6 +52,7 @@ Proposed Structure  →  Audit  →  Approval
 - Bank and supplier reconciliations — المطابقات البنكية ومطابقات الموردين
 - KPI testing and management dashboards — اختبار المؤشرات ولوحات الإدارة
 - Pre-posting review of journal entries — مراجعة القيود قبل الترحيل
+- Company credit rating and loan readiness ([demo](https://hossamadham7472-byte.github.io/sam-smart-showcase/credit.html)) — التصنيف الائتماني للشركات وجاهزية القروض
 - AI-use governance and internal-control readiness — حوكمة استخدام الذكاء الاصطناعي والجاهزية للرقابة الداخلية
 
 **Sectors | القطاعات:** travel & tourism, aviation, real estate, healthcare.
